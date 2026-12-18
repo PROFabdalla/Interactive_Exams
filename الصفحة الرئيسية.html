@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>الصفحة الرئيسية — منصة الأستاذ عبدالله عامر التفاعلية</title>
+  <style>
+    :root {
+      --text-main: #ffffff;
+      --text-soft: #dbeafe;
+      --font-main: "Segoe UI", Tahoma, "Noto Sans Arabic", Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      min-height: 100%;
+      font-family: var(--font-main);
+      background:
+        radial-gradient(circle at 12% 18%, rgba(56, 189, 248, 0.25) 0%, transparent 42%),
+        radial-gradient(circle at 88% 22%, rgba(168, 85, 247, 0.28) 0%, transparent 44%),
+        radial-gradient(circle at 50% 88%, rgba(16, 185, 129, 0.22) 0%, transparent 48%),
+        linear-gradient(145deg, #070b1e 0%, #11183a 48%, #091328 100%);
+      color: var(--text-main);
+      overflow-x: hidden;
+    }
+
+    #starfield, #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+    }
+
+    #starfield { z-index: 0; }
+    #confetti-canvas { z-index: 9999; }
+
+    /* Floating Science Symbols */
+    .floating-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .float-item {
+      position: absolute;
+      font-size: clamp(24px, 3vw, 42px);
+      opacity: 0.14;
+      filter: drop-shadow(0 0 12px rgba(255, 255, 255, 0.25));
+      animation: floatDrift 14s ease-in-out infinite alternate;
+    }
+
+    .fi-1 { top: 10%; right: 6%; animation-duration: 12s; }
+    .fi-2 { top: 24%; left: 7%; animation-duration: 15s; animation-delay: 1.5s; }
+    .fi-3 { top: 68%; right: 5%; animation-duration: 13s; animation-delay: 3s; }
+    .fi-4 { bottom: 14%; left: 9%; animation-duration: 16s; animation-delay: 2s; }
+    .fi-5 { top: 14%; left: 26%; animation-duration: 18s; animation-delay: 4s; }
+    .fi-6 { bottom: 18%; right: 24%; animation-duration: 14s; animation-delay: 2.5s; }
+
+    @keyframes floatDrift {
+      0% { transform: translate(0, 0) rotate(0deg) scale(1); }
+      50% { transform: translate(16px, -22px) rotate(12deg) scale(1.1); }
+      100% { transform: translate(-14px, 14px) rotate(-10deg) scale(0.95); }
+    }
+
+    .page-wrap {
+      position: relative;
+      z-index: 1;
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 22px 24px 36px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    /* Top Strip */
+    .top-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: rgba(15, 23, 42, 0.62);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 22px;
+      padding: 12px 20px;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.35);
+    }
+
+    .status-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      font-weight: 800;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #e2e8f0;
+    }
+
+    .pill.online-off {
+      background: rgba(16, 185, 129, 0.2);
+      border-color: rgba(52, 211, 153, 0.5);
+      color: #a7f3d0;
+    }
+
+    .top-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .top-btn {
+      cursor: pointer;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.94rem;
+      font-weight: 800;
+      padding: 8px 16px;
+      border-radius: 13px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: transform 0.16s ease, background 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .top-btn:hover {
+      background: rgba(255, 255, 255, 0.2);
+      transform: translateY(-2px);
+    }
+
+    .top-btn.cheer {
+      background: linear-gradient(135deg, #f59e0b, #ec4899);
+      border-color: rgba(253, 224, 71, 0.55);
+      box-shadow: 0 6px 18px rgba(236, 72, 153, 0.35);
+    }
+
+    /* Hero Section */
+    .hero {
+      text-align: center;
+      padding: 6px 12px 2px;
+    }
+
+    .crest-wrap {
+      position: relative;
+      width: 118px;
+      height: 118px;
+      margin: 0 auto 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .crest-ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 3px dashed rgba(125, 211, 252, 0.55);
+      animation: spinSlow 18s linear infinite;
+    }
+
+    .crest-ring::before {
+      content: "⚡";
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 20px;
+      background: #0f172a;
+      border-radius: 50%;
+      padding: 2px;
+    }
+
+    .crest-ring::after {
+      content: "🧪";
+      position: absolute;
+      bottom: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 20px;
+      background: #0f172a;
+      border-radius: 50%;
+      padding: 2px;
+    }
+
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .hero-emblem {
+      width: 86px;
+      height: 86px;
+      border-radius: 26px;
+      background: linear-gradient(135deg, #3b82f6, #8b5cf6, #10b981);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 46px;
+      box-shadow: 0 14px 35px rgba(59, 130, 246, 0.45), inset 0 0 0 2px rgba(255, 255, 255, 0.38);
+      animation: emblemBob 3.4s ease-in-out infinite;
+    }
+
+    @keyframes emblemBob {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-5px) scale(1.05); }
+    }
+
+    .welcome-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(135deg, rgba(251, 191, 36, 0.22), rgba(244, 114, 182, 0.22));
+      border: 1px solid rgba(253, 224, 71, 0.45);
+      color: #fef08a;
+      font-size: 1rem;
+      font-weight: 800;
+      padding: 6px 18px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+    }
+
+    .hero-title {
+      font-size: clamp(2rem, 4.1vw, 3.25rem);
+      font-weight: 900;
+      background: linear-gradient(90deg, #ffffff 0%, #93c5fd 35%, #a7f3d0 70%, #fde68a 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 8px;
+      line-height: 1.25;
+      filter: drop-shadow(0 4px 14px rgba(0, 0, 0, 0.35));
+    }
+
+    .hero-subtitle {
+      font-size: clamp(1.05rem, 1.9vw, 1.35rem);
+      color: #cbd5e1;
+      font-weight: 700;
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    /* 3 Creative Adventure Cards */
+    .portals-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 26px;
+      perspective: 1200px;
+      margin: 6px 0;
+    }
+
+    @media (max-width: 1050px) {
+      .portals-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .portal-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-decoration: none;
+      color: #ffffff;
+      background: linear-gradient(165deg, rgba(255, 255, 255, 0.13) 0%, rgba(255, 255, 255, 0.04) 100%);
+      backdrop-filter: blur(18px);
+      border-radius: 32px;
+      padding: 28px 26px 26px;
+      border: 2px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.48);
+      overflow: hidden;
+      transform-style: preserve-3d;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .portal-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at top left, var(--portal-glow, rgba(59, 130, 246, 0.35)), transparent 65%);
+      pointer-events: none;
+    }
+
+    .portal-card::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 65%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.14), transparent);
+      transform: skewX(-20deg);
+      transition: left 0.65s ease;
+      pointer-events: none;
+    }
+
+    .portal-card:hover::after {
+      left: 145%;
+    }
+
+    .portal-card:hover {
+      transform: translateY(-10px) scale(1.02);
+      border-color: var(--portal-accent, #60a5fa);
+      box-shadow: 0 30px 64px rgba(0, 0, 0, 0.58), 0 0 40px var(--portal-shadow, rgba(59, 130, 246, 0.42));
+    }
+
+    .portal-card.exams-portal {
+      --portal-accent: #60a5fa;
+      --portal-glow: rgba(37, 99, 235, 0.42);
+      --portal-shadow: rgba(59, 130, 246, 0.48);
+      --btn-grad: linear-gradient(135deg, #3b82f6 0%, #4f46e5 100%);
+      --btn-shadow: rgba(59, 130, 246, 0.45);
+    }
+
+    .portal-card.points-portal {
+      --portal-accent: #34d399;
+      --portal-glow: rgba(16, 185, 129, 0.42);
+      --portal-shadow: rgba(16, 185, 129, 0.48);
+      --btn-grad: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      --btn-shadow: rgba(16, 185, 129, 0.45);
+    }
+
+    .portal-card.wheel-portal {
+      --portal-accent: #fbbf24;
+      --portal-glow: rgba(245, 158, 11, 0.42);
+      --portal-shadow: rgba(245, 158, 11, 0.48);
+      --btn-grad: linear-gradient(135deg, #f59e0b 0%, #ea580c 100%);
+      --btn-shadow: rgba(245, 158, 11, 0.45);
+    }
+
+    .portal-top {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .portal-icon-stage {
+      position: relative;
+      width: 106px;
+      height: 106px;
+      border-radius: 30px;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.08));
+      border: 2px solid rgba(255, 255, 255, 0.34);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 58px;
+      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.32);
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .portal-card:hover .portal-icon-stage {
+      transform: scale(1.1) rotate(-6deg);
+    }
+
+    .portal-card.wheel-portal:hover .main-emoji {
+      animation: spinWheelEmoji 1.6s linear infinite;
+    }
+
+    @keyframes spinWheelEmoji {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .portal-card.points-portal:hover .main-emoji {
+      animation: raceBounce 0.5s ease-in-out infinite alternate;
+    }
+
+    @keyframes raceBounce {
+      from { transform: translateX(0); }
+      to { transform: translateX(-6px); }
+    }
+
+    .portal-card.exams-portal:hover .main-emoji {
+      animation: trophyPop 0.65s ease-in-out infinite alternate;
+    }
+
+    @keyframes trophyPop {
+      from { transform: scale(1) rotate(0deg); }
+      to { transform: scale(1.12) rotate(6deg); }
+    }
+
+    .mini-float {
+      position: absolute;
+      width: 38px;
+      height: 38px;
+      border-radius: 13px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1.5px solid rgba(255, 255, 255, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.4);
+    }
+
+    .mini-float.one { top: -10px; left: -12px; }
+    .mini-float.two { bottom: -10px; right: -10px; }
+
+    .portal-tag {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 900;
+      color: #ffffff;
+    }
+
+    .portal-body {
+      position: relative;
+      z-index: 1;
+    }
+
+    .portal-title {
+      font-size: clamp(1.7rem, 2.7vw, 2.25rem);
+      font-weight: 900;
+      margin-bottom: 8px;
+    }
+
+    .portal-desc {
+      font-size: 1.06rem;
+      color: #e2e8f0;
+      line-height: 1.65;
+      margin-bottom: 18px;
+    }
+
+    .portal-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin-bottom: 22px;
+    }
+
+    .stat-chip {
+      background: rgba(15, 23, 42, 0.62);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      padding: 7px 13px;
+      border-radius: 12px;
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: #f1f5f9;
+    }
+
+    .portal-cta {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      padding: 15px 20px;
+      border-radius: 20px;
+      background: var(--btn-grad);
+      color: #ffffff;
+      font-size: 1.22rem;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 10px 26px var(--btn-shadow, rgba(0, 0, 0, 0.38));
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      transition: transform 0.2s ease, filter 0.2s ease;
+    }
+
+    .portal-card:hover .portal-cta {
+      filter: brightness(1.08);
+    }
+
+    .cta-arrow {
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.22);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.2s ease;
+    }
+
+    .portal-card:hover .cta-arrow {
+      transform: translateX(-5px);
+    }
+
+    /* Footer */
+    .footer-bar {
+      background: rgba(15, 23, 42, 0.64);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 20px;
+      padding: 14px 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      color: #e2e8f0;
+      font-size: 0.96rem;
+      font-weight: 700;
+    }
+
+    .quote-pill {
+      color: #fde68a;
+      font-weight: 800;
+    }
+
+    .folder-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .folder-badge {
+      background: rgba(255, 255, 255, 0.09);
+      padding: 5px 12px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+  </style>
+</head>
+<body>
+  <canvas id="starfield"></canvas>
+  <canvas id="confetti-canvas"></canvas>
+
+  <div class="floating-bg" aria-hidden="true">
+    <span class="float-item fi-1">🧪</span>
+    <span class="float-item fi-2">🚀</span>
+    <span class="float-item fi-3">⚡</span>
+    <span class="float-item fi-4">🌟</span>
+    <span class="float-item fi-5">🔬</span>
+    <span class="float-item fi-6">🏆</span>
+  </div>
+
+  <div class="page-wrap">
+    <header class="top-strip">
+      <div class="status-group">
+        <span class="pill online-off">● يعمل 100% بدون إنترنت</span>
+        <span class="pill" id="liveClock">🕒 جاري التحميل...</span>
+      </div>
+      <div class="top-actions">
+        <button type="button" class="top-btn cheer" id="cheerBtn">🎊 تشجيع الأبطال!</button>
+        <button type="button" class="top-btn" id="fsBtn">⛶ ملء الشاشة للسبورة</button>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="crest-wrap">
+        <div class="crest-ring"></div>
+        <div class="hero-emblem">🎓</div>
+      </div>
+      <div class="welcome-badge">🌟 أهلاً بأبطال العلوم! مستعدون للتحدي والتميز اليوم؟</div>
+      <h1 class="hero-title">منصة الأستاذ عبدالله عامر التفاعلية</h1>
+      <p class="hero-subtitle">اختر مغامرتك الآن: تحديات المسابقات، سباق النقاط، أو عجلة الاختيار العشوائي</p>
+    </section>
+
+    <main class="portals-grid">
+      <a href="./مسابقات.html" class="portal-card exams-portal">
+        <div>
+          <div class="portal-top">
+            <div class="portal-icon-stage">
+              <span class="main-emoji">🏆</span>
+              <span class="mini-float one">🧪</span>
+              <span class="mini-float two">⚡</span>
+            </div>
+            <span class="portal-tag">تحدي الأبطال</span>
+          </div>
+          <div class="portal-body">
+            <h2 class="portal-title">المسابقات</h2>
+            <p class="portal-desc">
+              أسئلة تفاعلية مشوقة، قصاصات احتفالية، أصوات حماسية، وتحديات ذكاء لكل الفصول الدراسية.
+            </p>
+            <div class="portal-stats" id="examsStats">
+              <span class="stat-chip">📚 جاهز للتحدي</span>
+            </div>
+          </div>
+        </div>
+        <div class="portal-cta">
+          <span>ابدأ المسابقة الآن</span>
+          <span class="cta-arrow">⬅</span>
+        </div>
+      </a>
+
+      <a href="./نقاط.html" class="portal-card points-portal">
+        <div>
+          <div class="portal-top">
+            <div class="portal-icon-stage">
+              <span class="main-emoji">🏎️</span>
+              <span class="mini-float one">⭐</span>
+              <span class="mini-float two">👑</span>
+            </div>
+            <span class="portal-tag">سباق التفوق</span>
+          </div>
+          <div class="portal-body">
+            <h2 class="portal-title">النقاط</h2>
+            <p class="portal-desc">
+              اجمع النقاط، قد سيارتك نحو خط النهاية، وتصدر لوحة الشرف في سباق الفصول الحماسي!
+            </p>
+            <div class="portal-stats" id="pointsStats">
+              <span class="stat-chip">🏁 جاهز للانطلاق</span>
+            </div>
+          </div>
+        </div>
+        <div class="portal-cta">
+          <span>ادخل سباق النقاط</span>
+          <span class="cta-arrow">⬅</span>
+        </div>
+      </a>
+
+      <a href="./عجلة الاختيار.html" class="portal-card wheel-portal">
+        <div>
+          <div class="portal-top">
+            <div class="portal-icon-stage">
+              <span class="main-emoji">🎡</span>
+              <span class="mini-float one">🎯</span>
+              <span class="mini-float two">✨</span>
+            </div>
+            <span class="portal-tag">عجلة الحظ</span>
+          </div>
+          <div class="portal-body">
+            <h2 class="portal-title">عجلة الاختيار</h2>
+            <p class="portal-desc">
+              أدر العجلة الملونة واكتشف من البطل الذي سيشارك في الإجابة الآن بكل متعة وعدالة!
+            </p>
+            <div class="portal-stats" id="wheelStats">
+              <span class="stat-chip">🎡 جاهز للدوران</span>
+            </div>
+          </div>
+        </div>
+        <div class="portal-cta">
+          <span>أدر العجلة الآن</span>
+          <span class="cta-arrow">⬅</span>
+        </div>
+      </a>
+    </main>
+
+    <footer class="footer-bar">
+      <div class="quote-pill" id="dailyQuote">✨ كل إجابة صحيحة تقربك خطوة نحو القمة!</div>
+      <div class="folder-badges">
+        <span class="folder-badge">👨‍🏫 الأستاذ عبدالله عامر</span>
+        <span class="folder-badge">📂 مجلد الاختبارات: <strong>exams</strong></span>
+        <span class="folder-badge">📊 مجلد الطلاب: <strong>نقاط_الطلاب</strong></span>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // Rotating Motivational Student Quotes
+      const quotes = [
+        '✨ كل إجابة صحيحة تقربك خطوة نحو القمة!',
+        '🚀 العلم متعة… والمنافسة الشريفة تصنع الأبطال!',
+        '🏆 التفوق يبدأ بمشاركة شجاعة وابتسامة جميلة!',
+        '🌟 أبدعوا يا أبطال العلوم… الميدان ينتظركم!'
+      ];
+      let quoteIdx = 0;
+      const quoteEl = document.getElementById('dailyQuote');
+      setInterval(() => {
+        if (!quoteEl) return;
+        quoteIdx = (quoteIdx + 1) % quotes.length;
+        quoteEl.textContent = quotes[quoteIdx];
+      }, 6500);
+
+      // Live Arabic Clock
+      function updateClock() {
+        const el = document.getElementById('liveClock');
+        if (!el) return;
+        const now = new Date();
+        try {
+          const dateStr = now.toLocaleDateString('ar-EG', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+          const timeStr = now.toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' });
+          el.textContent = '📅 ' + dateStr + ' • ' + timeStr;
+        } catch (e) {
+          el.textContent = '📅 جاهز للعمل';
+        }
+      }
+      updateClock();
+      setInterval(updateClock, 15000);
+
+      // Fullscreen toggle
+      const fsBtn = document.getElementById('fsBtn');
+      if (fsBtn) {
+        fsBtn.addEventListener('click', function () {
+          if (!document.fullscreenElement) {
+            document.documentElement.requestFullscreen().catch(() => {});
+          } else {
+            document.exitFullscreen().catch(() => {});
+          }
+        });
+        document.addEventListener('fullscreenchange', function () {
+          fsBtn.textContent = document.fullscreenElement ? '🗗 إنهاء ملء الشاشة' : '⛶ ملء الشاشة للسبورة';
+        });
+      }
+
+      // Cheer / Confetti + Fanfare Button (Offline)
+      let audioCtx = null;
+      function playCheerSound() {
+        try {
+          if (!audioCtx) {
+            const Ctx = window.AudioContext || window.webkitAudioContext;
+            if (Ctx) audioCtx = new Ctx();
+          }
+          if (!audioCtx) return;
+          if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+          const now = audioCtx.currentTime;
+          [523.25, 659.25, 783.99, 1046.5].forEach((freq, idx) => {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(freq, now + idx * 0.08);
+            gain.gain.setValueAtTime(0.001, now + idx * 0.08);
+            gain.gain.exponentialRampToValueAtTime(0.18, now + idx * 0.08 + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.08 + 0.35);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now + idx * 0.08);
+            osc.stop(now + idx * 0.08 + 0.38);
+          });
+        } catch (e) {}
+      }
+
+      function launchConfetti() {
+        const canvas = document.getElementById('confetti-canvas');
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        const colors = ['#60a5fa', '#34d399', '#fbbf24', '#f472b6', '#a78bfa', '#ffffff'];
+        const particles = Array.from({ length: 110 }, (_, i) => ({
+          x: canvas.width * (0.2 + Math.random() * 0.6),
+          y: canvas.height * 0.32,
+          vx: (Math.random() - 0.5) * 16,
+          vy: -Math.random() * 14 - 4,
+          size: Math.random() * 9 + 5,
+          color: colors[i % colors.length],
+          rot: Math.random() * Math.PI * 2,
+          vRot: (Math.random() - 0.5) * 0.25,
+          life: 1
+        }));
+
+        function tick() {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          let alive = false;
+          for (const p of particles) {
+            if (p.life <= 0) continue;
+            alive = true;
+            p.x += p.vx;
+            p.y += p.vy;
+            p.vy += 0.34;
+            p.rot += p.vRot;
+            p.life -= 0.012;
+            ctx.save();
+            ctx.globalAlpha = Math.max(0, p.life);
+            ctx.translate(p.x, p.y);
+            ctx.rotate(p.rot);
+            ctx.fillStyle = p.color;
+            ctx.fillRect(-p.size / 2, -p.size * 0.35, p.size, p.size * 0.7);
+            ctx.restore();
+          }
+          if (alive) requestAnimationFrame(tick);
+          else ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+        requestAnimationFrame(tick);
+      }
+
+      const cheerBtn = document.getElementById('cheerBtn');
+      if (cheerBtn) {
+        cheerBtn.addEventListener('click', function () {
+          playCheerSound();
+          launchConfetti();
+        });
+      }
+
+      // Live Stats from localStorage
+      try {
+        const examsRaw = localStorage.getItem('abdullah_amer_interactive_exams_v1');
+        if (examsRaw) {
+          const parsed = JSON.parse(examsRaw);
+          const examsCount = Array.isArray(parsed.exams) ? parsed.exams.length : 0;
+          const foldersCount = Array.isArray(parsed.folders) ? parsed.folders.length : 0;
+          const el = document.getElementById('examsStats');
+          if (el && (examsCount > 0 || foldersCount > 0)) {
+            el.innerHTML = `
+              <span class="stat-chip">📚 ${examsCount} مسابقة واختبار</span>
+              <span class="stat-chip">📂 ${foldersCount} مجلد</span>
+            `;
+          }
+        }
+      } catch (e) {}
+
+      try {
+        const raceRaw = localStorage.getItem('science_race_multi_classes_v2');
+        if (raceRaw) {
+          const parsed = JSON.parse(raceRaw);
+          const classesObj = parsed.classes || {};
+          const classKeys = Object.keys(classesObj);
+          let totalStudents = 0;
+          let topLeader = null;
+          classKeys.forEach(k => {
+            const list = (classesObj[k] && Array.isArray(classesObj[k].students)) ? classesObj[k].students : [];
+            totalStudents += list.length;
+            list.forEach(st => {
+              if (!topLeader || st.score > topLeader.score) topLeader = st;
+            });
+          });
+          const el = document.getElementById('pointsStats');
+          if (el && classKeys.length > 0) {
+            const foldersCount = parsed.folders ? Object.keys(parsed.folders).length : 0;
+            el.innerHTML = `
+              ${foldersCount > 0 ? `<span class="stat-chip">📂 ${foldersCount} صفوف</span>` : ''}
+              <span class="stat-chip">🏫 ${classKeys.length} فصول</span>
+              <span class="stat-chip">👨‍🎓 ${totalStudents} طالب</span>
+              ${topLeader ? `<span class="stat-chip">👑 المتصدر: ${String(topLeader.name).replace(/</g, '&lt;')} (${topLeader.score})</span>` : ''}
+            `;
+          }
+        }
+      } catch (e) {}
+
+      try {
+        const wheelRaw = localStorage.getItem('abdullah_amer_wheel_v1');
+        if (wheelRaw) {
+          const parsed = JSON.parse(wheelRaw);
+          const classesObj = parsed.classes || {};
+          const keys = Object.keys(classesObj);
+          let totalW = 0;
+          keys.forEach(k => {
+            totalW += (classesObj[k] && Array.isArray(classesObj[k].students)) ? classesObj[k].students.length : 0;
+          });
+          const el = document.getElementById('wheelStats');
+          if (el && keys.length > 0) {
+            el.innerHTML = `
+              <span class="stat-chip">🏫 ${keys.length} فصول</span>
+              <span class="stat-chip">🎯 ${totalW} طالب</span>
+            `;
+          }
+        }
+      } catch (e) {}
+
+      // Subtle Animated Starfield Canvas (100% Offline)
+      const canvas = document.getElementById('starfield');
+      if (canvas) {
+        const ctx = canvas.getContext('2d');
+        let stars = [];
+
+        function initStars() {
+          canvas.width = window.innerWidth;
+          canvas.height = window.innerHeight;
+          const count = Math.min(100, Math.floor((canvas.width * canvas.height) / 14500));
+          stars = Array.from({ length: count }, () => ({
+            x: Math.random() * canvas.width,
+            y: Math.random() * canvas.height,
+            r: Math.random() * 2 + 0.5,
+            a: Math.random(),
+            da: (Math.random() - 0.5) * 0.016
+          }));
+        }
+
+        function drawStars() {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          for (const s of stars) {
+            s.a += s.da;
+            if (s.a < 0.15 || s.a > 0.95) s.da *= -1;
+            ctx.beginPath();
+            ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(255, 255, 255, ${Math.max(0.1, Math.min(1, s.a))})`;
+            ctx.fill();
+          }
+          requestAnimationFrame(drawStars);
+        }
+
+        initStars();
+        window.addEventListener('resize', initStars);
+        drawStars();
+      }
+    })();
+  </script>
+</body>
+</html>

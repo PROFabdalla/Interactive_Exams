@@ -1,0 +1,1632 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>النقاط — سباق النقاط | الأستاذ عبدالله عامر</title>
+    <style id="app-styles">
+        * { box-sizing: border-box; }
+        body {
+            font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+            background: linear-gradient(135deg, #14172b 0%, #1e1e2f 50%, #2a2a40 100%);
+            color: #fff;
+            padding: 20px;
+            direction: rtl;
+            margin: 0;
+            min-height: 100vh;
+            user-select: none;
+        }
+
+        /* ترويسة العنوان الثابتة */
+        .header-box {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(20, 23, 43, 0.94);
+            backdrop-filter: blur(12px);
+            padding: 14px 22px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+            margin: -20px -20px 18px -20px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+        }
+
+        .header-title-wrap {
+            text-align: right;
+        }
+
+        h2 {
+            color: #4ade80;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+            font-size: clamp(1.5rem, 2.5vw, 2rem);
+            margin: 0 0 3px 0;
+        }
+
+        .sub-title {
+            color: #38bdf8;
+            font-size: 14px;
+            font-weight: bold;
+            letter-spacing: 0.5px;
+            margin: 0;
+        }
+
+        .header-nav {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 9px 15px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 14px;
+            cursor: pointer;
+            font-family: inherit;
+            transition: transform 0.15s, background 0.2s;
+        }
+
+        .nav-pill:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-1px);
+        }
+
+        .nav-pill.home {
+            background: linear-gradient(135deg, #2563eb, #1d4ed8);
+            border-color: rgba(147, 197, 253, 0.5);
+        }
+
+        .nav-pill.resume-quiz {
+            background: linear-gradient(135deg, #7c3aed, #2563eb);
+            border-color: rgba(196, 181, 253, 0.65);
+            box-shadow: 0 4px 14px rgba(124, 58, 237, 0.4);
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 18px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+            position: relative;
+        }
+
+        /* شريط المجلدات لتقسيم الصفوف (ثاني / ثالث / ...) */
+        .folders-bar {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            margin-bottom: 14px;
+            flex-wrap: wrap;
+            background: rgba(15, 23, 42, 0.65);
+            padding: 12px 14px;
+            border-radius: 12px;
+            border: 1px solid rgba(99, 102, 241, 0.35);
+        }
+
+        .folder-pill {
+            background: #1e293b;
+            color: #e2e8f0;
+            border: 2px solid rgba(255, 255, 255, 0.12);
+            padding: 9px 16px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 14.5px;
+            font-family: inherit;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: background 0.2s, border-color 0.2s, transform 0.15s;
+        }
+
+        .folder-pill:hover {
+            background: #334155;
+            border-color: #60a5fa;
+        }
+
+        .folder-pill.active {
+            background: linear-gradient(135deg, #6366f1, #4338ca);
+            border-color: #a5b4fc;
+            color: #ffffff;
+            box-shadow: 0 4px 14px rgba(99, 102, 241, 0.45);
+        }
+
+        .folder-pill.drag-over {
+            border-color: #34d399 !important;
+            background: rgba(16, 185, 129, 0.35) !important;
+            transform: scale(1.05);
+        }
+
+        .folder-count {
+            background: rgba(0, 0, 0, 0.28);
+            padding: 1px 8px;
+            border-radius: 999px;
+            font-size: 12px;
+        }
+
+        .btn-folder-sm {
+            background: rgba(255, 255, 255, 0.1);
+            color: #e2e8f0;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            padding: 8px 12px;
+            border-radius: 9px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 13px;
+            font-family: inherit;
+        }
+        .btn-folder-sm:hover { background: rgba(255, 255, 255, 0.2); }
+        .btn-folder-sm.add { background: linear-gradient(135deg, #8b5cf6, #6d28d9); border-color: transparent; color: #fff; }
+        .btn-folder-sm.del { background: rgba(239, 68, 68, 0.25); border-color: rgba(248, 113, 113, 0.45); color: #fecaca; }
+
+        /* شريط الفصول القابل للسحب والإفلات */
+        .classes-bar {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            margin-bottom: 16px;
+            flex-wrap: wrap;
+            background: rgba(0, 0, 0, 0.28);
+            padding: 12px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .class-tab {
+            background: #334155;
+            color: #cbd5e1;
+            border: none;
+            padding: 9px 16px;
+            border-radius: 8px;
+            cursor: grab;
+            font-weight: bold;
+            font-size: 14px;
+            font-family: inherit;
+            transition: background 0.2s, transform 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .class-tab:active { cursor: grabbing; }
+        .class-tab:hover { background: #475569; color: #fff; }
+        .class-tab.active {
+            background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+            color: white;
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.4);
+        }
+        .class-tab.dragging { opacity: 0.4; }
+
+        .btn-add-class {
+            background: linear-gradient(135deg, #10b981, #047857);
+            color: white;
+            border: none;
+            padding: 9px 14px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 14px;
+            font-family: inherit;
+            transition: 0.2s;
+        }
+        .btn-add-class:hover { transform: scale(1.04); }
+
+        .btn-move-class {
+            background: #0284c7;
+            color: white;
+            border: none;
+            padding: 9px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 13px;
+            font-family: inherit;
+        }
+        .btn-move-class:hover { background: #0369a1; }
+
+        .btn-del-class {
+            background: #ef4444;
+            color: white;
+            border: none;
+            padding: 9px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 13px;
+            font-family: inherit;
+            margin-right: auto;
+        }
+        .btn-del-class:hover { background: #dc2626; }
+
+        /* قسم الإكسيل واستيراد الطلاب */
+        .excel-bar {
+            background: rgba(15, 23, 42, 0.65);
+            border: 1px solid rgba(56, 189, 248, 0.25);
+            border-radius: 12px;
+            padding: 14px 16px;
+            margin-bottom: 16px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .excel-actions {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 9px;
+        }
+
+        .btn-excel {
+            border: none;
+            padding: 9px 15px;
+            border-radius: 9px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 13.5px;
+            font-family: inherit;
+            color: #fff;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            transition: transform 0.15s, box-shadow 0.2s;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.25);
+        }
+        .btn-excel:hover { transform: translateY(-2px); }
+        .btn-folder { background: linear-gradient(135deg, #059669, #047857); }
+        .btn-upload-csv { background: linear-gradient(135deg, #2563eb, #1d4ed8); }
+        .btn-template { background: linear-gradient(135deg, #d97706, #b45309); }
+        .btn-export { background: linear-gradient(135deg, #7c3aed, #5b21b6); }
+
+        .controls-section {
+            background: rgba(0, 0, 0, 0.22);
+            padding: 15px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            margin-bottom: 15px;
+        }
+
+        label { color: #cbd5e1; font-size: 14px; font-weight: bold; }
+
+        textarea {
+            width: 100%;
+            height: 68px;
+            padding: 10px;
+            font-size: 14px;
+            font-family: inherit;
+            background: #1e293b;
+            color: #fff;
+            border: 1px solid #475569;
+            border-radius: 8px;
+            box-sizing: border-box;
+            resize: vertical;
+            user-select: text;
+        }
+
+        .btn-main {
+            background: linear-gradient(135deg, #22c55e, #16a34a);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+            font-family: inherit;
+            margin-top: 8px;
+            box-shadow: 0 4px 10px rgba(34, 197, 94, 0.3);
+            transition: 0.2s;
+        }
+        .btn-main:hover { transform: translateY(-2px); }
+
+        .batch-actions {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            flex-wrap: wrap;
+        }
+
+        .btn-batch {
+            padding: 8px 14px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 13px;
+            font-family: inherit;
+            color: white;
+            transition: 0.2s;
+        }
+        .btn-batch-add { background: #0ea5e9; }
+        .btn-batch-plus5 { background: #10b981; }
+        .btn-batch-sub { background: #f59e0b; }
+        .btn-batch-del { background: #ef4444; }
+        .btn-batch-rand { background: #8b5cf6; }
+        .btn-batch:hover { transform: scale(1.04); }
+
+        .race-track {
+            background: linear-gradient(to bottom, #111827, #1f2937);
+            border-radius: 12px;
+            padding: 12px;
+            margin-top: 10px;
+            border: 3px solid #374151;
+            box-shadow: inset 0 10px 20px rgba(0, 0, 0, 0.6);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .car-row {
+            display: flex;
+            align-items: center;
+            background: linear-gradient(135deg, #334155, #1e293b);
+            padding: 8px 14px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 5px 12px rgba(0, 0, 0, 0.3);
+            position: relative;
+            justify-content: space-between;
+            transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1), background-color 0.4s ease;
+        }
+
+        .car-row.highlight-swap {
+            background: linear-gradient(135deg, #047857, #065f46) !important;
+            border-color: #34d399 !important;
+            box-shadow: 0 0 20px rgba(52, 211, 153, 0.6);
+        }
+
+        .car-row.picked-random {
+            border-color: #f59e0b !important;
+            box-shadow: 0 0 22px rgba(245, 158, 11, 0.75);
+        }
+
+        .row-right { display: flex; align-items: center; gap: 12px; width: 260px; }
+        .select-box { transform: scale(1.3); cursor: pointer; accent-color: #22c55e; }
+        .car-info {
+            font-weight: bold;
+            font-size: 15px;
+            color: #f8fafc;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .track-lane {
+            flex: 1;
+            height: 60px;
+            background: #0f172a;
+            border-radius: 8px;
+            position: relative;
+            margin: 0 12px;
+            border: 2px solid #475569;
+            box-shadow: inset 0 3px 6px rgba(0, 0, 0, 0.6);
+            overflow: visible;
+            display: flex;
+            align-items: center;
+        }
+        .track-lane::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            width: 100%;
+            height: 2px;
+            border-top: 2px dashed rgba(255, 255, 255, 0.15);
+            transform: translateY(-50%);
+            z-index: 1;
+        }
+
+        .finish-line {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 15px;
+            width: 6px;
+            background: repeating-linear-gradient(45deg, #ef4444, #ef4444 6px, #ffffff 6px, #ffffff 12px);
+            z-index: 2;
+            box-shadow: 0 0 8px #ef4444;
+            border-radius: 2px;
+        }
+        .finish-label {
+            position: absolute;
+            top: 2px;
+            left: 24px;
+            font-size: 10px;
+            font-weight: bold;
+            color: #f87171;
+            writing-mode: vertical-rl;
+            z-index: 2;
+            text-shadow: 0 1px 2px #000;
+        }
+
+        .car-container {
+            position: absolute;
+            top: 50%;
+            right: 0;
+            transform: translateY(-50%);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+            z-index: 4;
+        }
+        .car-icon { font-size: 36px; filter: drop-shadow(2px 4px 6px rgba(0, 0, 0, 0.7)); line-height: 1; }
+
+        .warning-badge {
+            font-size: 11px;
+            font-weight: bold;
+            padding: 2px 7px;
+            border-radius: 6px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
+            white-space: nowrap;
+            animation: pulseWarning 1.2s infinite alternate;
+        }
+        .warning-leader { background: #ef4444; color: #fff; border: 1px solid #fca5a5; }
+        .warning-follower { background: #10b981; color: #fff; border: 1px solid #6ee7b7; }
+
+        @keyframes pulseWarning {
+            0% { transform: scale(1); opacity: 0.85; }
+            100% { transform: scale(1.12); opacity: 1; }
+        }
+
+        .score-box { display: flex; align-items: center; gap: 8px; }
+        .score-badge {
+            background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 15px;
+            min-width: 40px;
+            text-align: center;
+            font-weight: bold;
+            box-shadow: 0 3px 6px rgba(59, 130, 246, 0.4);
+        }
+
+        button.action-btn {
+            border: none;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 17px;
+            font-weight: bold;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 3px 6px rgba(0, 0, 0, 0.3);
+            transition: 0.2s;
+        }
+        .btn-plus { background: linear-gradient(135deg, #10b981, #047857); }
+        .btn-plus:hover { transform: scale(1.12); }
+        .btn-minus { background: linear-gradient(135deg, #ef4444, #b91c1c); }
+        .btn-minus:hover { transform: scale(1.12); }
+
+        #congratsOverlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(8px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.4s ease;
+        }
+        #congratsOverlay.show { opacity: 1; pointer-events: auto; }
+        .congrats-card {
+            background: linear-gradient(135deg, #1e1b4b, #311042);
+            border: 4px solid #f59e0b;
+            padding: 44px 36px;
+            border-radius: 24px;
+            text-align: center;
+            box-shadow: 0 0 50px rgba(245, 158, 11, 0.6);
+            transform: scale(0.5);
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            max-width: 820px;
+            width: 90%;
+        }
+        #congratsOverlay.show .congrats-card { transform: scale(1); }
+        .congrats-msg {
+            font-size: clamp(24px, 3vw, 34px);
+            color: #ffffff;
+            line-height: 1.7;
+            font-weight: bold;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+        }
+        .highlight-green { color: #4ade80; font-size: clamp(30px, 4vw, 44px); text-shadow: 0 0 15px rgba(74, 222, 128, 0.6); }
+        .highlight-red { color: #f87171; font-size: clamp(30px, 4vw, 44px); text-shadow: 0 0 15px rgba(248, 113, 113, 0.6); }
+
+        .fireworks-container {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 10000;
+        }
+        .firework {
+            position: absolute;
+            width: 10px; height: 10px;
+            border-radius: 50%;
+            animation: explode 1s ease-out infinite;
+        }
+        @keyframes explode {
+            0% { transform: scale(1); opacity: 1; box-shadow: 0 0 0 0 #f59e0b, 0 0 0 0 #ef4444, 0 0 0 0 #10b981, 0 0 0 0 #3b82f6; }
+            100% { transform: scale(25); opacity: 0; box-shadow: 0 0 20px 20px transparent; }
+        }
+
+        .toast-box {
+            position: fixed;
+            bottom: 22px;
+            left: 22px;
+            background: #0f172a;
+            color: #fff;
+            border-right: 5px solid #22c55e;
+            padding: 13px 18px;
+            border-radius: 12px;
+            font-weight: bold;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+            z-index: 3000;
+            display: none;
+        }
+
+        .hidden-input { display: none; }
+
+        @media (max-width: 760px) {
+            .car-row { flex-wrap: wrap; gap: 10px; }
+            .row-right { width: 100%; }
+            .track-lane { width: 100%; margin: 0; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="header-box">
+    <div class="header-title-wrap">
+        <h2>🏎️ النقاط — سباق النقاط (Science Race)</h2>
+        <p class="sub-title">الأستاذ عبدالله عامر • يعمل 100% بدون إنترنت</p>
+    </div>
+    <div class="header-nav">
+        <a href="./الصفحة الرئيسية.html" class="nav-pill home">🏠 الصفحة الرئيسية</a>
+        <a href="./مسابقات.html" id="backToQuizLink" class="nav-pill">🏆 المسابقات</a>
+        <a href="./عجلة الاختيار.html" class="nav-pill">🎡 عجلة الاختيار</a>
+        <button type="button" class="nav-pill" id="muteBtn" onclick="toggleSound()">🔊 الصوت مفعّل</button>
+        <button type="button" class="nav-pill" onclick="toggleFullscreen()">⛶ ملء الشاشة</button>
+    </div>
+</div>
+
+<div id="congratsOverlay" onclick="this.classList.remove('show')">
+    <div class="fireworks-container" id="fireworksBox"></div>
+    <div class="congrats-card">
+        <div class="congrats-msg" id="congratsText">النص هنا</div>
+    </div>
+</div>
+
+<div class="container">
+    <!-- شريط المجلدات لتقسيم الصفوف (صف ثاني / صف ثالث / ...) -->
+    <div class="folders-bar" id="foldersBar">
+        <div style="font-weight:bold; color:#a5b4fc; margin-left: 4px;">📂 المجلدات (الصفوف):</div>
+        <div id="folderTabsContainer" style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;"></div>
+        <button type="button" class="btn-folder-sm add" onclick="addNewFolder()">+ مجلد جديد</button>
+        <button type="button" class="btn-folder-sm" onclick="renameCurrentFolder()" title="تعديل اسم المجلد الحالي">✏️ تعديل المجلد</button>
+        <button type="button" class="btn-folder-sm del" onclick="deleteCurrentFolder()" title="حذف المجلد الحالي">🗑️ حذف المجلد</button>
+    </div>
+
+    <!-- شريط الفصول داخل المجلد المحدد القابل للسحب والإفلات -->
+    <div class="classes-bar" id="classesBar">
+        <div style="font-weight:bold; color:#38bdf8; margin-left: 5px;">الفصول:</div>
+        <div id="classTabsContainer" style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;"></div>
+        <button type="button" class="btn-add-class" onclick="addNewClass()">+ إضافة فصل جديد</button>
+        <button type="button" class="btn-move-class" onclick="moveCurrentClassToFolder()" title="نقل الفصل الحالي لمجلد آخر">📁 نقل لمجلد</button>
+        <button type="button" class="btn-del-class" onclick="deleteCurrentClass()" title="حذف الفصل الحالي">حذف الفصل 🗑️</button>
+    </div>
+
+    <!-- استيراد وتصدير ملفات الإكسيل (CSV) -->
+    <div class="excel-bar">
+        <div style="font-weight:bold; color:#7dd3fc; font-size:14px;">📊 استيراد أسماء الطلاب من الإكسيل (مجلد نقاط_الطلاب):</div>
+        <div class="excel-actions">
+            <button type="button" class="btn-excel btn-folder" onclick="openStudentsFolder()">📂 فتح مجلد ملفات الطلاب</button>
+            <button type="button" class="btn-excel btn-upload-csv" onclick="openSingleCsv()">📄 رفع ملف إكسيل للفصل</button>
+            <button type="button" class="btn-excel btn-template" onclick="downloadStudentsTemplate()">📥 تنزيل قالب الأسماء (CSV)</button>
+            <button type="button" class="btn-excel btn-export" onclick="exportClassCsv()">📤 تصدير نقاط الفصل</button>
+        </div>
+    </div>
+
+    <div class="controls-section">
+        <label for="bulkNames" id="bulkLabel" style="display:block; margin-bottom:6px;">إضافة أسماء الطلاب يدوياً (الصق الأسماء تحت بعضها):</label>
+        <textarea id="bulkNames" placeholder="أحمد محمد&#10;خالد عبدالله&#10;سعيد علي"></textarea>
+        <button type="button" class="btn-main" onclick="importStudents()">استيراد وبدء السباق 🚀</button>
+    </div>
+
+    <div class="batch-actions">
+        <label style="font-size: 14px; font-weight: bold; cursor: pointer;">
+            <input type="checkbox" id="selectAll" onclick="toggleSelectAll(this)" style="transform: scale(1.2); margin-left: 4px;"> تحديد الكل
+        </label>
+        <button type="button" class="btn-batch btn-batch-add" onclick="batchScore(1)">+1 نقطة للمحددين</button>
+        <button type="button" class="btn-batch btn-batch-plus5" onclick="batchScore(5)">+5 نقاط للمحددين</button>
+        <button type="button" class="btn-batch btn-batch-sub" onclick="batchScore(-1)">-1 نقطة للمحددين</button>
+        <button type="button" class="btn-batch btn-batch-rand" onclick="pickRandomStudent()">🎲 اختيار طالب عشوائي</button>
+        <button type="button" class="btn-batch btn-batch-del" onclick="deleteSelected()">حذف المحددين 🗑️</button>
+    </div>
+
+    <div class="race-track" id="racersList"></div>
+</div>
+
+<input type="file" id="studentsFolderInput" class="hidden-input" webkitdirectory multiple accept=".csv,text/csv" />
+<input type="file" id="singleCsvInput" class="hidden-input" accept=".csv,text/csv" />
+<div id="toastBox" class="toast-box"></div>
+
+<script>
+    const STORAGE_KEY = 'science_race_multi_classes_v2';
+    const carModels = ["🏎️", "🚗", "🚙", "🚓", "🚕", "🛻", "🚐", "🚀"];
+    let soundMuted = false;
+    let audioCtx = null;
+    let draggedClassId = null;
+
+    let appData = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null') || {
+        currentFolderId: "folder_grade3",
+        folderOrder: ["folder_grade2", "folder_grade3"],
+        folders: {
+            "folder_grade2": { name: "صف ثاني", icon: "📘" },
+            "folder_grade3": { name: "صف ثالث", icon: "🧪" }
+        },
+        currentClassId: "class_1",
+        classOrder: ["class_1"],
+        classes: {
+            "class_1": {
+                name: "ثالث أ",
+                folderId: "folder_grade3",
+                students: [
+                    { id: 1, name: "أحمد محمد", score: 5, car: "🏎️", selected: false },
+                    { id: 2, name: "خالد عبدالله", score: 12, car: "🚓", selected: false }
+                ]
+            }
+        }
+    };
+
+    function ensureFolderStructure() {
+        if (!appData.folders || Object.keys(appData.folders).length === 0) {
+            appData.folders = {
+                "folder_grade2": { name: "صف ثاني", icon: "📘" },
+                "folder_grade3": { name: "صف ثالث", icon: "🧪" }
+            };
+            appData.folderOrder = ["folder_grade2", "folder_grade3"];
+        }
+        if (!appData.folderOrder) {
+            appData.folderOrder = Object.keys(appData.folders);
+        }
+        if (!appData.classOrder) {
+            appData.classOrder = Object.keys(appData.classes || {});
+        }
+        // تعيين المجلد تلقائياً للفصول القديمة بحسب الاسم (ثاني / ثالث)
+        appData.classOrder.forEach(cid => {
+            const cls = appData.classes[cid];
+            if (!cls) return;
+            if (!cls.folderId || !appData.folders[cls.folderId]) {
+                cls.folderId = detectFolderIdByText(cls.name);
+            }
+        });
+        if (!appData.currentFolderId || !appData.folders[appData.currentFolderId]) {
+            const activeCls = appData.classes[appData.currentClassId];
+            appData.currentFolderId = (activeCls && activeCls.folderId) ? activeCls.folderId : appData.folderOrder[0];
+        }
+    }
+
+    function detectFolderIdByText(text) {
+        const str = String(text || '');
+        if (str.includes('ثاني') || str.includes('2/')) {
+            if (appData.folders["folder_grade2"]) return "folder_grade2";
+        }
+        if (str.includes('ثالث') || str.includes('3/')) {
+            if (appData.folders["folder_grade3"]) return "folder_grade3";
+        }
+        const matchedFolder = appData.folderOrder.find(fid => {
+            const f = appData.folders[fid];
+            return f && str.includes(f.name);
+        });
+        if (matchedFolder) return matchedFolder;
+        return appData.currentFolderId || appData.folderOrder[0];
+    }
+
+    ensureFolderStructure();
+
+    function saveData() {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+    }
+
+    function showToast(msg, isError = false) {
+        const box = document.getElementById('toastBox');
+        box.textContent = msg;
+        box.style.borderRightColor = isError ? '#ef4444' : '#22c55e';
+        box.style.display = 'block';
+        clearTimeout(window._toastTimer);
+        window._toastTimer = setTimeout(() => {
+            box.style.display = 'none';
+        }, 3200);
+    }
+
+    function playPointChime(positive = true) {
+        if (soundMuted) return;
+        try {
+            if (!audioCtx) {
+                const Ctx = window.AudioContext || window.webkitAudioContext;
+                if (Ctx) audioCtx = new Ctx();
+            }
+            if (!audioCtx) return;
+            if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+            const now = audioCtx.currentTime;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'triangle';
+            if (positive) {
+                osc.frequency.setValueAtTime(523.25, now);
+                osc.frequency.exponentialRampToValueAtTime(783.99, now + 0.14);
+            } else {
+                osc.frequency.setValueAtTime(240, now);
+                osc.frequency.exponentialRampToValueAtTime(160, now + 0.16);
+            }
+            gain.gain.setValueAtTime(0.001, now);
+            gain.gain.exponentialRampToValueAtTime(0.16, now + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.22);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now);
+            osc.stop(now + 0.24);
+        } catch (e) {}
+    }
+
+    function toggleSound() {
+        soundMuted = !soundMuted;
+        document.getElementById('muteBtn').textContent = soundMuted ? '🔇 الصوت مكتوم' : '🔊 الصوت مفعّل';
+    }
+
+    function toggleFullscreen() {
+        if (!document.fullscreenElement) {
+            document.documentElement.requestFullscreen().catch(() => {});
+        } else {
+            document.exitFullscreen().catch(() => {});
+        }
+    }
+
+    function getClassesInFolder(folderId) {
+        return appData.classOrder.filter(cid => {
+            const cls = appData.classes[cid];
+            return cls && cls.folderId === folderId;
+        });
+    }
+
+    function getCurrentStudents() {
+        const folderClasses = getClassesInFolder(appData.currentFolderId);
+        if (!appData.classes[appData.currentClassId] || appData.classes[appData.currentClassId].folderId !== appData.currentFolderId) {
+            if (folderClasses.length > 0) {
+                appData.currentClassId = folderClasses[0];
+            } else {
+                return null;
+            }
+        }
+        return appData.classes[appData.currentClassId].students;
+    }
+
+    /* ---------------- Folders Management ---------------- */
+    function switchFolder(folderId) {
+        if (!appData.folders[folderId]) return;
+        appData.currentFolderId = folderId;
+        const folderClasses = getClassesInFolder(folderId);
+        appData.currentClassId = folderClasses.length > 0 ? folderClasses[0] : null;
+        saveData();
+        renderAll();
+    }
+
+    function addNewFolder() {
+        const name = prompt("أدخل اسم المجلد / الصف الجديد (مثال: صف أول):");
+        if (!name || !name.trim()) return;
+        const fid = "folder_" + Date.now();
+        appData.folders[fid] = { name: name.trim(), icon: "📁" };
+        appData.folderOrder.push(fid);
+        appData.currentFolderId = fid;
+        appData.currentClassId = null;
+        saveData();
+        renderAll();
+        showToast(`تم إنشاء مجلد "${name.trim()}" بنجاح`);
+    }
+
+    function renameCurrentFolder() {
+        const folder = appData.folders[appData.currentFolderId];
+        if (!folder) return;
+        const nextName = prompt("تعديل اسم المجلد:", folder.name);
+        if (!nextName || !nextName.trim()) return;
+        folder.name = nextName.trim();
+        saveData();
+        renderAll();
+        showToast(`تم تعديل اسم المجلد إلى "${folder.name}"`);
+    }
+
+    function deleteCurrentFolder() {
+        if (appData.folderOrder.length <= 1) {
+            alert("لا يمكن حذف المجلد الوحيد المتبقي!");
+            return;
+        }
+        const fid = appData.currentFolderId;
+        const folder = appData.folders[fid];
+        const inside = getClassesInFolder(fid);
+        if (!confirm(`هل تريد حذف مجلد "${folder.name}"؟\n(إذا كان بداخله فصول سيتم نقلها إلى المجلد الآخر ولن تُحذف)`)) return;
+
+        const fallbackFolderId = appData.folderOrder.find(id => id !== fid);
+        inside.forEach(cid => {
+            if (appData.classes[cid]) appData.classes[cid].folderId = fallbackFolderId;
+        });
+        delete appData.folders[fid];
+        appData.folderOrder = appData.folderOrder.filter(id => id !== fid);
+        appData.currentFolderId = fallbackFolderId;
+        const nextClasses = getClassesInFolder(fallbackFolderId);
+        appData.currentClassId = nextClasses[0] || null;
+        saveData();
+        renderAll();
+        showToast(`تم حذف مجلد "${folder.name}"`);
+    }
+
+    function moveClassToFolder(classId, targetFolderId) {
+        const cls = appData.classes[classId];
+        const targetFolder = appData.folders[targetFolderId];
+        if (!cls || !targetFolder || cls.folderId === targetFolderId) return;
+        cls.folderId = targetFolderId;
+        saveData();
+        renderAll();
+        showToast(`تم نقل فصل "${cls.name}" إلى مجلد "${targetFolder.name}"`);
+    }
+
+    function moveCurrentClassToFolder() {
+        const cls = appData.classes[appData.currentClassId];
+        if (!cls) {
+            showToast("اختر فصلاً أولاً لنقله.", true);
+            return;
+        }
+        const others = appData.folderOrder.filter(fid => fid !== cls.folderId);
+        if (others.length === 0) {
+            showToast("أنشئ مجلداً آخر أولاً لنقل الفصل إليه.", true);
+            return;
+        }
+        const choicesText = others.map((fid, i) => `${i + 1} - ${appData.folders[fid].name}`).join("\n");
+        const answer = prompt(`اختر رقم المجلد لنقل فصل "${cls.name}" إليه:\n${choicesText}`, "1");
+        if (!answer) return;
+        const idx = parseInt(normalizeDigits(answer), 10) - 1;
+        if (idx >= 0 && idx < others.length) {
+            moveClassToFolder(appData.currentClassId, others[idx]);
+        }
+    }
+
+    /* ---------------- Excel / CSV Import & Export ---------------- */
+    function normalizeDigits(str) {
+        return String(str ?? '')
+            .replace(/[٠-٩]/g, d => String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)))
+            .replace(/[۰-۹]/g, d => String('۰۱۲۳۴۵۶۷۸۹'.indexOf(d)));
+    }
+
+    async function decodeCsvFile(file) {
+        const buffer = await file.arrayBuffer();
+        try {
+            return new TextDecoder('utf-8', { fatal: true }).decode(buffer);
+        } catch (err) {
+            try {
+                return new TextDecoder('windows-1256').decode(buffer);
+            } catch (err2) {
+                return new TextDecoder('utf-8').decode(buffer);
+            }
+        }
+    }
+
+    function detectDelimiter(text) {
+        const firstLine = text.split(/\r?\n/).find(l => l.trim().length > 0) || '';
+        const commas = (firstLine.match(/,/g) || []).length;
+        const semis = (firstLine.match(/;/g) || []).length;
+        const tabs = (firstLine.match(/\t/g) || []).length;
+        if (tabs >= commas && tabs >= semis && tabs > 0) return '\t';
+        if (semis > commas) return ';';
+        return ',';
+    }
+
+    function parseCsvRows(rawText) {
+        const text = rawText.replace(/^\uFEFF/, '');
+        const delimiter = detectDelimiter(text);
+        const rows = [];
+        let row = [];
+        let field = '';
+        let inQuotes = false;
+
+        for (let i = 0; i < text.length; i++) {
+            const ch = text[i];
+            const next = text[i + 1];
+            if (inQuotes) {
+                if (ch === '"' && next === '"') { field += '"'; i++; }
+                else if (ch === '"') { inQuotes = false; }
+                else { field += ch; }
+            } else {
+                if (ch === '"') { inQuotes = true; }
+                else if (ch === delimiter) { row.push(field.trim()); field = ''; }
+                else if (ch === '\r' && next === '\n') { row.push(field.trim()); rows.push(row); row = []; field = ''; i++; }
+                else if (ch === '\n' || ch === '\r') { row.push(field.trim()); rows.push(row); row = []; field = ''; }
+                else { field += ch; }
+            }
+        }
+        if (field.length > 0 || row.length > 0) {
+            row.push(field.trim());
+            rows.push(row);
+        }
+        return rows.filter(r => r.some(cell => cell !== ''));
+    }
+
+    function parseStudentsCsv(rawText) {
+        const rows = parseCsvRows(rawText);
+        if (rows.length === 0) return [];
+
+        let startIndex = 0;
+        const firstCell = (rows[0][0] || '').trim();
+        if (firstCell.includes('اسم') || firstCell.includes('الطالب') || firstCell.toLowerCase() === 'name') {
+            startIndex = 1;
+        }
+
+        const parsed = [];
+        for (let i = startIndex; i < rows.length; i++) {
+            const name = (rows[i][0] || '').trim();
+            if (!name) continue;
+            const rawScore = normalizeDigits(rows[i][1] || '0').trim();
+            const score = parseInt(rawScore, 10);
+            parsed.push({
+                name,
+                score: Number.isNaN(score) ? 0 : score
+            });
+        }
+        return parsed;
+    }
+
+    function mergeImportedStudents(targetStudents, importedList) {
+        let nextId = targetStudents.length > 0 ? Math.max(...targetStudents.map(s => s.id)) + 1 : 1;
+        let added = 0;
+        let updated = 0;
+
+        importedList.forEach(item => {
+            const existing = targetStudents.find(s => s.name.trim() === item.name.trim());
+            if (existing) {
+                if (item.score > 0 && existing.score === 0) {
+                    existing.score = item.score;
+                    updated++;
+                }
+            } else {
+                const car = carModels[(targetStudents.length + added) % carModels.length];
+                targetStudents.push({
+                    id: nextId++,
+                    name: item.name,
+                    score: item.score,
+                    car,
+                    selected: false
+                });
+                added++;
+            }
+        });
+        return { added, updated };
+    }
+
+    function openStudentsFolder() {
+        const input = document.getElementById('studentsFolderInput');
+        input.value = '';
+        input.click();
+    }
+
+    function openSingleCsv() {
+        if (!appData.classes[appData.currentClassId]) {
+            addNewClass();
+            if (!appData.classes[appData.currentClassId]) return;
+        }
+        const input = document.getElementById('singleCsvInput');
+        input.value = '';
+        input.click();
+    }
+
+    document.getElementById('studentsFolderInput').addEventListener('change', async function (e) {
+        const csvFiles = Array.from(e.target.files || []).filter(f => /\.csv$/i.test(f.name));
+        if (csvFiles.length === 0) {
+            showToast('لم يتم العثور على ملفات CSV في المجلد المختار.', true);
+            return;
+        }
+        csvFiles.sort((a, b) => a.name.localeCompare(b.name, 'ar'));
+
+        let classesLoaded = 0;
+        let totalStudentsAdded = 0;
+
+        for (const file of csvFiles) {
+            try {
+                const text = await decodeCsvFile(file);
+                const list = parseStudentsCsv(text);
+                if (list.length === 0) continue;
+
+                const className = file.name.replace(/\.csv$/i, '').replace(/_/g, ' ').trim();
+                const targetFolderId = detectFolderIdByText((file.webkitRelativePath || '') + ' ' + className);
+                let existingId = appData.classOrder.find(id => appData.classes[id] && appData.classes[id].name === className);
+                if (!existingId) {
+                    existingId = 'class_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
+                    appData.classes[existingId] = { name: className, folderId: targetFolderId, students: [] };
+                    appData.classOrder.push(existingId);
+                }
+                const res = mergeImportedStudents(appData.classes[existingId].students, list);
+                totalStudentsAdded += res.added;
+                classesLoaded++;
+                appData.currentFolderId = appData.classes[existingId].folderId;
+                appData.currentClassId = existingId;
+            } catch (err) {}
+        }
+
+        if (classesLoaded > 0) {
+            saveData();
+            renderAll();
+            showToast(`تم استيراد ${classesLoaded} فصول (${totalStudentsAdded} طالب جديد) وتوزيعها على المجلدات!`);
+        } else {
+            showToast('تعذر قراءة أسماء الطلاب من ملفات المجلد.', true);
+        }
+    });
+
+    document.getElementById('singleCsvInput').addEventListener('change', async function (e) {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        try {
+            const text = await decodeCsvFile(file);
+            const list = parseStudentsCsv(text);
+            if (list.length === 0) {
+                showToast('الملف لا يحتوي على أسماء صالحة.', true);
+                return;
+            }
+            const students = getCurrentStudents();
+            if (!students) return;
+            const res = mergeImportedStudents(students, list);
+            saveData();
+            renderAll();
+            showToast(`تم استيراد ${res.added} طالب إلى فصل ${appData.classes[appData.currentClassId].name}`);
+        } catch (err) {
+            showToast('حدث خطأ أثناء قراءة الملف.', true);
+        }
+    });
+
+    function downloadStudentsTemplate() {
+        const bom = '\uFEFF';
+        const lines = [
+            'اسم الطالب,النقاط',
+            'أحمد محمد علي,0',
+            'يوسف إبراهيم حسن,0',
+            'عمر خالد محمود,0'
+        ];
+        const blob = new Blob([bom + lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'قالب_أسماء_الطلاب.csv';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        showToast('تم تنزيل قالب أسماء الطلاب بصيغة الإكسيل (CSV)');
+    }
+
+    function exportClassCsv() {
+        const cls = appData.classes[appData.currentClassId];
+        if (!cls || cls.students.length === 0) {
+            showToast('لا يوجد طلاب في هذا الفصل لتصديرهم.', true);
+            return;
+        }
+        const sorted = [...cls.students].sort((a, b) => b.score - a.score);
+        const bom = '\uFEFF';
+        const rows = ['اسم الطالب,النقاط'].concat(
+            sorted.map(s => `"${String(s.name).replace(/"/g, '""')}",${s.score}`)
+        );
+        const blob = new Blob([bom + rows.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `نقاط_${cls.name.replace(/\s+/g, '_')}.csv`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        showToast(`تم تصدير نقاط فصل "${cls.name}" للإكسيل`);
+    }
+
+    /* ---------------- Class & Race Logic ---------------- */
+    function addNewClass() {
+        const folder = appData.folders[appData.currentFolderId];
+        let className = prompt(`أدخل اسم الفصل الجديد داخل (${folder ? folder.name : ''}):`);
+        if (!className || className.trim() === "") return;
+
+        let newId = "class_" + Date.now();
+        appData.classes[newId] = {
+            name: className.trim(),
+            folderId: appData.currentFolderId,
+            students: []
+        };
+        appData.classOrder.push(newId);
+        appData.currentClassId = newId;
+        saveData();
+        renderAll();
+    }
+
+    function deleteCurrentClass() {
+        if (!appData.classes[appData.currentClassId]) return;
+        let currentName = appData.classes[appData.currentClassId].name;
+        if (!confirm(`هل أنت متأكد من حذف فصل "${currentName}" بالكامل وجميع طلابه؟`)) return;
+
+        delete appData.classes[appData.currentClassId];
+        appData.classOrder = appData.classOrder.filter(id => id !== appData.currentClassId);
+        const remainingInFolder = getClassesInFolder(appData.currentFolderId);
+        appData.currentClassId = remainingInFolder[0] || null;
+        saveData();
+        renderAll();
+    }
+
+    function switchClass(classId) {
+        appData.currentClassId = classId;
+        saveData();
+        renderAll();
+    }
+
+    function createFireworks() {
+        let box = document.getElementById("fireworksBox");
+        box.innerHTML = "";
+        for (let i = 0; i < 6; i++) {
+            let fw = document.createElement("div");
+            fw.className = "firework";
+            fw.style.left = Math.random() * 80 + 10 + "%";
+            fw.style.top = Math.random() * 60 + 20 + "%";
+            fw.style.animationDelay = (i * 0.2) + "s";
+            box.appendChild(fw);
+        }
+    }
+
+    function showCongrats(aheadName, overtakenName) {
+        let overlay = document.getElementById("congratsOverlay");
+        let textElem = document.getElementById("congratsText");
+
+        textElem.innerHTML = `تهانينا! تقدم الطالب <span class="highlight-green">${aheadName}</span> على الطالب <span class="highlight-red">${overtakenName}</span> 🎉`;
+
+        createFireworks();
+        overlay.classList.add("show");
+
+        setTimeout(() => {
+            overlay.classList.remove("show");
+        }, 3800);
+    }
+
+    function renderFolders() {
+        const container = document.getElementById("folderTabsContainer");
+        container.innerHTML = "";
+
+        appData.folderOrder.forEach(fid => {
+            const folder = appData.folders[fid];
+            if (!folder) return;
+            const count = getClassesInFolder(fid).length;
+
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "folder-pill " + (fid === appData.currentFolderId ? "active" : "");
+            btn.innerHTML = `<span>${folder.icon || '📁'}</span><span>${folder.name}</span><span class="folder-count">${count}</span>`;
+            btn.title = "اضغط للفتح أو اسحب أي فصل وأفلته هنا لنقله";
+
+            btn.onclick = () => switchFolder(fid);
+
+            btn.addEventListener("dragover", (e) => {
+                if (!draggedClassId) return;
+                e.preventDefault();
+                btn.classList.add("drag-over");
+            });
+
+            btn.addEventListener("dragleave", () => {
+                btn.classList.remove("drag-over");
+            });
+
+            btn.addEventListener("drop", (e) => {
+                e.preventDefault();
+                btn.classList.remove("drag-over");
+                const cid = draggedClassId || e.dataTransfer.getData("text/plain");
+                if (cid && appData.classes[cid]) {
+                    moveClassToFolder(cid, fid);
+                }
+            });
+
+            container.appendChild(btn);
+        });
+    }
+
+    function renderTabs() {
+        let tabsContainer = document.getElementById("classTabsContainer");
+        tabsContainer.innerHTML = "";
+
+        const visibleClasses = getClassesInFolder(appData.currentFolderId);
+        if (visibleClasses.length === 0) {
+            const emptySpan = document.createElement("span");
+            emptySpan.style.color = "#94a3b8";
+            emptySpan.style.fontSize = "13.5px";
+            emptySpan.style.fontWeight = "bold";
+            emptySpan.innerText = "لا توجد فصول في هذا المجلد — أضف فصلاً أو اسحب فصلاً إليه";
+            tabsContainer.appendChild(emptySpan);
+            return;
+        }
+
+        visibleClasses.forEach(id => {
+            let cls = appData.classes[id];
+            if (!cls) return;
+
+            let btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "class-tab " + (id === appData.currentClassId ? "active" : "");
+            btn.innerText = `${cls.name} (${cls.students.length})`;
+            btn.draggable = true;
+            btn.setAttribute("data-id", id);
+
+            btn.onclick = () => switchClass(id);
+
+            btn.addEventListener("dragstart", (e) => {
+                draggedClassId = id;
+                e.dataTransfer.setData("text/plain", id);
+                setTimeout(() => btn.classList.add("dragging"), 0);
+            });
+
+            btn.addEventListener("dragend", () => {
+                draggedClassId = null;
+                btn.classList.remove("dragging");
+                document.querySelectorAll(".folder-pill.drag-over").forEach(el => el.classList.remove("drag-over"));
+            });
+
+            btn.addEventListener("dragover", (e) => {
+                e.preventDefault();
+            });
+
+            btn.addEventListener("drop", (e) => {
+                e.preventDefault();
+                let draggedId = draggedClassId || e.dataTransfer.getData("text/plain");
+                let targetId = id;
+
+                if (draggedId !== targetId) {
+                    let oldIdx = appData.classOrder.indexOf(draggedId);
+                    let newIdx = appData.classOrder.indexOf(targetId);
+
+                    if (oldIdx > -1 && newIdx > -1) {
+                        appData.classOrder.splice(oldIdx, 1);
+                        appData.classOrder.splice(newIdx, 0, draggedId);
+                        saveData();
+                        renderTabs();
+                    }
+                }
+            });
+
+            tabsContainer.appendChild(btn);
+        });
+    }
+
+    function render() {
+        renderFolders();
+        renderTabs();
+        let students = getCurrentStudents();
+        let container = document.getElementById("racersList");
+
+        if (!students) {
+            const folder = appData.folders[appData.currentFolderId];
+            document.getElementById("bulkLabel").innerText = `إضافة أسماء الطلاب (أنشئ فصلاً داخل "${folder ? folder.name : ''}" أولاً):`;
+            container.innerHTML = `<div style="text-align:center;padding:30px;color:#94a3b8;font-weight:bold;">هذا المجلد فارغ — اضغط «+ إضافة فصل جديد» أو «📂 فتح مجلد ملفات الطلاب».</div>`;
+            document.getElementById("selectAll").checked = false;
+            return;
+        }
+
+        let currentClassName = appData.classes[appData.currentClassId].name;
+        document.getElementById("bulkLabel").innerText = `إضافة أسماء الطلاب لفصل (${currentClassName}):`;
+
+        let oldRects = {};
+        Array.from(container.children).forEach(child => {
+            let id = child.getAttribute("data-id");
+            if (id) {
+                oldRects[id] = child.getBoundingClientRect();
+            }
+        });
+
+        students.sort((a, b) => b.score - a.score);
+
+        container.innerHTML = "";
+        if (students.length === 0) {
+            container.innerHTML = `<div style="text-align:center;padding:28px;color:#94a3b8;font-weight:bold;">لا يوجد طلاب في هذا الفصل بعد — ارفع ملف إكسيل (CSV) من الأعلى أو أضف الأسماء يدوياً.</div>`;
+            document.getElementById("selectAll").checked = false;
+            return;
+        }
+
+        let maxScore = Math.max(...students.map(s => s.score), 10);
+
+        students.forEach((student, index) => {
+            let positionPercent = Math.max(0, Math.min(75, (student.score / maxScore) * 75));
+
+            let warningHTML = "";
+            if (index === 0 && students.length > 1) {
+                let diffWithNext = students[0].score - students[1].score;
+                if (diffWithNext >= 0 && diffWithNext <= 2) {
+                    warningHTML = `<div class="warning-badge warning-leader">⚠️ +${diffWithNext}</div>`;
+                }
+            }
+
+            if (index > 0) {
+                let diffWithAhead = students[index - 1].score - student.score;
+                if (diffWithAhead > 0 && diffWithAhead <= 2) {
+                    warningHTML = `<div class="warning-badge warning-follower">⚠️ -${diffWithAhead}</div>`;
+                }
+            }
+
+            let badgeIcon = "";
+            if (index === 0) badgeIcon = "👑";
+            else if (index === 1) badgeIcon = "⭐";
+            else if (index === 2) badgeIcon = "🌟🌟";
+            else if (index === 3) badgeIcon = "🌟🌟🌟";
+
+            let row = document.createElement("div");
+            row.className = "car-row";
+            row.setAttribute("data-id", student.id);
+
+            let rightDiv = document.createElement("div");
+            rightDiv.className = "row-right";
+
+            let checkbox = document.createElement("input");
+            checkbox.type = "checkbox";
+            checkbox.className = "select-box";
+            checkbox.checked = student.selected;
+            checkbox.onchange = function() {
+                student.selected = checkbox.checked;
+                saveData();
+            };
+
+            let infoDiv = document.createElement("div");
+            infoDiv.className = "car-info";
+            infoDiv.innerText = `${index + 1}. ${student.name} ${badgeIcon}`;
+
+            rightDiv.appendChild(checkbox);
+            rightDiv.appendChild(infoDiv);
+
+            let trackLane = document.createElement("div");
+            trackLane.className = "track-lane";
+
+            trackLane.innerHTML = `
+                <div class="finish-line"></div>
+                <div class="finish-label">النهاية</div>
+                <div class="car-container" style="right: ${positionPercent}%;">
+                    ${warningHTML}
+                    <div class="car-icon">${student.car}</div>
+                </div>
+            `;
+
+            let scoreBox = document.createElement("div");
+            scoreBox.className = "score-box";
+
+            let btnMinus = document.createElement("button");
+            btnMinus.type = "button";
+            btnMinus.className = "action-btn btn-minus";
+            btnMinus.innerText = "-";
+            btnMinus.onclick = function() {
+                modifyScore(student.id, -1);
+            };
+
+            let badge = document.createElement("span");
+            badge.className = "score-badge";
+            badge.innerText = student.score;
+
+            let btnPlus = document.createElement("button");
+            btnPlus.type = "button";
+            btnPlus.className = "action-btn btn-plus";
+            btnPlus.innerText = "+";
+            btnPlus.onclick = function() {
+                modifyScore(student.id, 1);
+            };
+
+            scoreBox.appendChild(btnMinus);
+            scoreBox.appendChild(badge);
+            scoreBox.appendChild(btnPlus);
+
+            row.appendChild(rightDiv);
+            row.appendChild(trackLane);
+            row.appendChild(scoreBox);
+
+            container.appendChild(row);
+        });
+
+        Array.from(container.children).forEach(child => {
+            let id = child.getAttribute("data-id");
+            if (oldRects[id]) {
+                let newRect = child.getBoundingClientRect();
+                let deltaY = oldRects[id].top - newRect.top;
+                if (deltaY !== 0) {
+                    child.style.transform = `translateY(${deltaY}px)`;
+                    child.style.transition = 'none';
+                    requestAnimationFrame(() => {
+                        requestAnimationFrame(() => {
+                            child.style.transform = '';
+                            child.style.transition = 'transform 0.6s cubic-bezier(0.25, 1, 0.5, 1), background-color 0.4s ease';
+                        });
+                    });
+                }
+            }
+        });
+
+        document.getElementById("selectAll").checked = students.length > 0 && students.every(s => s.selected);
+    }
+
+    function renderAll() {
+        render();
+    }
+
+    function modifyScore(id, amount) {
+        let students = getCurrentStudents();
+        if (!students) return;
+        let targetStudent = students.find(s => s.id === id);
+        if (!targetStudent) return;
+
+        let oldRanking = [...students].sort((a, b) => b.score - a.score);
+        let oldIndex = oldRanking.findIndex(s => s.id === id);
+
+        targetStudent.score += amount;
+        playPointChime(amount >= 0);
+
+        let newRanking = [...students].sort((a, b) => b.score - a.score);
+        let newIndex = newRanking.findIndex(s => s.id === id);
+
+        saveData();
+        renderAll();
+
+        if (amount > 0 && newIndex < oldIndex) {
+            let overtakenStudent = oldRanking[newIndex];
+            if (overtakenStudent && overtakenStudent.id !== targetStudent.id) {
+                showCongrats(targetStudent.name, overtakenStudent.name);
+
+                setTimeout(() => {
+                    let container = document.getElementById("racersList");
+                    Array.from(container.children).forEach(row => {
+                        let rId = parseInt(row.getAttribute("data-id"));
+                        if (rId === targetStudent.id || rId === overtakenStudent.id) {
+                            row.classList.add("highlight-swap");
+                            setTimeout(() => {
+                                row.classList.remove("highlight-swap");
+                            }, 1500);
+                        }
+                    });
+                }, 50);
+            }
+        }
+    }
+
+    function pickRandomStudent() {
+        let students = getCurrentStudents();
+        if (!students || students.length === 0) {
+            showToast('أضف طلاباً أولاً لاختيار طالب عشوائي.', true);
+            return;
+        }
+        const chosen = students[Math.floor(Math.random() * students.length)];
+        playPointChime(true);
+        showToast(`🎯 الطالب المختار للمشاركة: ${chosen.name}`);
+        const container = document.getElementById("racersList");
+        Array.from(container.children).forEach(row => {
+            row.classList.remove("picked-random");
+            if (parseInt(row.getAttribute("data-id"), 10) === chosen.id) {
+                row.classList.add("picked-random");
+                row.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                setTimeout(() => row.classList.remove("picked-random"), 3200);
+            }
+        });
+    }
+
+    function toggleSelectAll(selectAllCheckbox) {
+        let students = getCurrentStudents();
+        if (!students) return;
+        let isChecked = selectAllCheckbox.checked;
+        students.forEach(s => s.selected = isChecked);
+        saveData();
+        renderAll();
+    }
+
+    function batchScore(amount) {
+        let students = getCurrentStudents();
+        if (!students) return;
+        let changed = false;
+        students.forEach(s => {
+            if (s.selected) {
+                s.score += amount;
+                changed = true;
+            }
+        });
+        if (changed) {
+            playPointChime(amount >= 0);
+            saveData();
+            renderAll();
+        } else {
+            alert("الرجاء تحديد طالب واحد على الأقل أولاً!");
+        }
+    }
+
+    function deleteSelected() {
+        let students = getCurrentStudents();
+        if (!students) return;
+        if (!confirm("هل أنت متأكد من حذف الطلاب المحددين؟")) return;
+        appData.classes[appData.currentClassId].students = students.filter(s => !s.selected);
+        saveData();
+        renderAll();
+    }
+
+    function importStudents() {
+        let students = getCurrentStudents();
+        if (!students) {
+            showToast("أنشئ فصلاً داخل هذا المجلد أولاً!", true);
+            return;
+        }
+        let text = document.getElementById("bulkNames").value;
+        let lines = text.split("\n");
+
+        let addedCount = 0;
+        let nextId = students.length > 0 ? Math.max(...students.map(s => s.id)) + 1 : 1;
+
+        lines.forEach((line) => {
+            let cleanName = line.trim();
+            if (cleanName !== "") {
+                let randomCar = carModels[(students.length + addedCount) % carModels.length];
+                students.push({ id: nextId++, name: cleanName, score: 0, car: randomCar, selected: false });
+                addedCount++;
+            }
+        });
+
+        if (addedCount > 0) {
+            document.getElementById("bulkNames").value = "";
+            saveData();
+            renderAll();
+        } else {
+            alert("الرجاء إدخال أسماء صحيحة أولاً!");
+        }
+    }
+
+    function syncBackToQuizButton() {
+        const link = document.getElementById('backToQuizLink');
+        if (!link) return;
+        try {
+            const raw = localStorage.getItem('abdullah_amer_active_quiz_v1');
+            if (raw) {
+                const saved = JSON.parse(raw);
+                if (saved && saved.view === 'quiz' && saved.quiz && Array.isArray(saved.quiz.questions) && saved.quiz.questions.length > 0) {
+                    link.textContent = `🏆 العودة للسؤال (${(saved.quiz.currentIndex || 0) + 1}/${saved.quiz.questions.length})`;
+                    link.classList.add('resume-quiz');
+                    return;
+                }
+            }
+        } catch (e) {}
+        link.textContent = '🏆 المسابقات';
+        link.classList.remove('resume-quiz');
+    }
+
+    window.addEventListener('focus', syncBackToQuizButton);
+    window.addEventListener('pageshow', syncBackToQuizButton);
+    syncBackToQuizButton();
+    renderAll();
+</script>
+
+</body>
+</html>
