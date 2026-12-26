@@ -768,6 +768,93 @@
       border-color: #60a5fa;
     }
 
+    .timer-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 20px;
+      border-radius: 999px;
+      font-weight: 900;
+      font-size: 1.35rem;
+      background: #fef3c7;
+      border: 2px solid #f59e0b;
+      color: #92400e;
+      min-width: 120px;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(245, 158, 11, 0.2);
+    }
+    .timer-pill.danger {
+      background: #fee2e2;
+      border-color: #ef4444;
+      color: #b91c1c;
+    }
+    body.timeup-flash {
+      background: #dc2626 !important;
+      transition: background 0.1s ease;
+    }
+    body.timeup-flash .app-shell,
+    body.timeup-flash .container,
+    body.timeup-flash .quiz-shell,
+    body.timeup-flash .question-box {
+      background: #dc2626 !important;
+    }
+    .exams-files-panel {
+      margin-top: 14px;
+      background: #f8fafc;
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 16px;
+    }
+    .exams-files-panel h3 {
+      margin: 0 0 10px;
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+    .exam-file-list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 8px 14px;
+      margin: 0;
+      padding: 0;
+    }
+    .exam-file-list li {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      background: #fff;
+      border: 1px solid #e5e7eb;
+      border-radius: 12px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      min-width: 0;
+    }
+    .exam-file-list .file-name {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      direction: ltr;
+      text-align: right;
+    }
+    .exam-file-list .file-meta { flex-shrink: 0; font-size: 0.82rem; color: var(--text-muted); }
+    .manual-questions-list { display: flex; flex-direction: column; gap: 14px; }
+    .manual-q-card { border: 1px solid #dbe3ea; border-radius: 16px; padding: 14px; background: #fbfdff; }
+    .manual-q-head { display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:10px; flex-wrap:wrap; }
+    .manual-q-num { font-weight: 900; color: var(--primary); }
+    .manual-options-grid { display:grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap:10px; margin-top:10px; }
+    .manual-option-row { display:flex; align-items:center; gap:8px; }
+    .manual-option-row input[type="radio"] { width:18px; height:18px; flex-shrink:0; cursor:pointer; }
+    .manual-option-row .text-input { min-width: 0; }
+    .manual-image-preview { margin-top:10px; max-width: 220px; max-height: 160px; object-fit: contain; border-radius: 12px; border:1px solid #dbe3ea; background:#fff; }
+    .question-image-wrap { margin: 10px 0 16px; text-align: center; }
+    .question-image-wrap img { max-width: min(100%, 520px); max-height: 320px; object-fit: contain; border-radius: 16px; border: 1px solid #dbe3ea; background: #fff; box-shadow: var(--shadow-sm); }
+    .manual-q-image-actions { display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-top:10px; }
+    .file-picked { font-size: 0.85rem; color: var(--text-muted); font-weight: 700; }
+    @media (max-width: 680px) { .manual-options-grid { grid-template-columns: 1fr; } }
+
     .quiz-class-info {
       display: flex;
       align-items: center;
@@ -1571,6 +1658,42 @@
     .hidden-input {
       display: none;
     }
+    /* Review Interactive Mode */
+    .rev-app { min-height: 100vh; max-width: 1440px; margin: 0 auto; padding: 10px 16px; display: flex; flex-direction: column; gap: 10px; color: #17365b; }
+    .rev-header { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; background: #fff; padding: 8px 16px; border-radius: 16px; box-shadow: 0 4px 16px rgba(15, 23, 42, 0.08); }
+    .rev-head-right { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .rev-title h1 { margin: 0; font-size: clamp(18px, 2vw, 26px); color: #4c3eb6; font-weight: 900; }
+    .rev-timer-circle { width: 68px; height: 68px; border-radius: 50%; background: #263d83; color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; border: 4px solid #c7d2fe; box-shadow: 0 3px 10px rgba(38, 61, 131, 0.25); flex-shrink: 0; }
+    .rev-timer-circle.warn { background: #d52c49; border-color: #fecdd3; }
+    .rev-timer-circle.paused { background: #a86a00; border-color: #fde68a; }
+    .rev-timer-circle b { font: bold 18px/1 monospace; direction: ltr; }
+    .rev-head-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .rev-tag { background: #e7ddff; color: #6344b4; padding: 6px 14px; border-radius: 20px; font-weight: 900; font-size: 1rem; }
+    .rev-type-tag { background: #e0f2fe; color: #0369a1; padding: 6px 14px; border-radius: 20px; font-weight: 900; font-size: 1rem; }
+    .rev-score { background: #fff0aa; border: 2px solid #f6cc46; border-radius: 14px; padding: 6px 14px; font-weight: 900; font-size: 1.1rem; color: #855400; }
+    .rev-bank { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; padding: 4px 0; }
+    .rev-chip { background: #fff0b8; border: 3px solid #f2cf63; border-radius: 14px; padding: 8px 18px; font-size: 1.35rem; font-weight: 900; color: #73510a; box-shadow: 0 3px 0 #d9b449; cursor: pointer; transition: transform .12s; }
+    .rev-chip:hover:not(:disabled) { background: #ffe58a; transform: translateY(-2px); }
+    .rev-chip.used { background: #c5f7d9; border-color: #12a765; color: #08603b; box-shadow: none; opacity: 0.75; cursor: default; }
+    .rev-board { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; flex: 1; }
+    .rev-card { background: #fff; border: 3px solid #e2e8f0; border-radius: 18px; box-shadow: 0 4px 0 #cbd5e1; padding: 14px 18px; display: flex; flex-direction: column; gap: 12px; justify-content: center; }
+    .rev-card.solved { border-color: #12a765; background: #f0fdf4; }
+    .rev-card.missed { border-color: #e84966; background: #fff1f2; }
+    .rev-card.active { border-color: #6049d1; box-shadow: 0 0 0 4px rgba(96, 73, 209, 0.25), 0 4px 0 #cbd5e1; }
+    .rev-q { font-size: clamp(21px, 1.8vw, 28px); font-weight: 900; line-height: 1.45; color: #0f172a; }
+    .rev-num { display: inline-grid; place-items: center; background: #e5dfff; color: #6141b6; border-radius: 8px; padding: 2px 10px; margin-left: 8px; font-size: 0.9em; font-weight: 900; }
+    .rev-opts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .rev-opt { background: #edf3ff; color: #1e3a8a; border: 2px solid #bfdbfe; border-radius: 12px; padding: 11px 14px; text-align: right; font-size: clamp(18px, 1.5vw, 24px); font-weight: 800; line-height: 1.35; cursor: pointer; transition: background .12s, transform .12s; }
+    .rev-opt:hover:not(:disabled) { background: #e2d8ff; transform: translateY(-1px); }
+    .rev-opt.correct { background: #c5f7d9; border-color: #12a765; color: #08603b; box-shadow: 0 0 0 3px rgba(18, 167, 101, 0.35); }
+    .rev-opt.wrong { background: #ffd7df; border-color: #e84966; color: #a91e3b; }
+    .rev-blank { display: inline-block; min-width: 110px; height: 1.1em; margin: 0 6px; vertical-align: bottom; border-bottom: 3px dashed #6049d1; }
+    .rev-fw { display: inline-block; margin: 0 4px; padding: 2px 10px; border-radius: 8px; font-weight: 900; }
+    .rev-fw.ok { background: #c5f7d9; color: #08603b; border: 2px solid #12a765; }
+    .rev-fw.bad { background: #ffd7df; color: #a91e3b; border: 2px solid #e84966; text-decoration: line-through; }
+    .rev-footer { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; background: #fff; padding: 10px 16px; border-radius: 16px; box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08); }
+    .rev-time-ctrl { display: inline-flex; align-items: center; gap: 6px; background: #f1f5f9; padding: 4px 10px; border-radius: 12px; font-weight: 800; }
+    @media (max-width: 850px) { .rev-board { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
@@ -1579,10 +1702,11 @@
   <div id="modal-root"></div>
   <div id="toast-root"></div>
 
-  <input id="folder-input" class="hidden-input" type="file" webkitdirectory multiple accept=".csv,text/csv" />
+  <input id="folder-input" class="hidden-input" type="file" webkitdirectory multiple accept=".csv,.xlsx,.xls,text/csv,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" />
 
-  <script id="embedded-exams-data" type="application/json">{"exportId":null,"folders":[],"exams":[]}</script>
+    <script id="embedded-exams-data" type="application/json">{"exportId":null,"folders":[],"exams":[]}</script>
 
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
   <script id="app-script">
     (function () {
       'use strict';
@@ -1623,6 +1747,8 @@
           shuffle: false
         },
         lastExportId: null,
+        examsDirHandle: null,
+        examsDirFiles: [],
         view: 'home', // 'home' | 'quiz' | 'result'
         activeExamId: null,
         quiz: {
@@ -1635,10 +1761,16 @@
           maxStreak: 0,
           lastAnimatedIndex: null,
           animateSlide: true,
-          completed: false
+          completed: false,
+          timeLeft: 15,
+          timerKey: 0
         },
         modal: null // null | { type: 'multi' | 'edit' | 'confirmDelete' | 'folderForm' | 'confirmDeleteFolder' | 'moveExam', ... }
       };
+
+      let questionTimerId = null;
+      let questionTimerKey = null;
+      let timeupFlashTimeoutId = null;
 
       /* ---------------- Utilities ---------------- */
       function uid() {
@@ -1758,6 +1890,26 @@
         gain.connect(ctx.destination);
         osc.start(now);
         osc.stop(now + 0.38);
+      }
+
+      function playTimeUpBeep() {
+        if (state.settings.muted) return;
+        const ctx = getAudioContext();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'square';
+        osc.frequency.setValueAtTime(880, now);
+        osc.frequency.setValueAtTime(660, now + 0.12);
+        osc.frequency.setValueAtTime(440, now + 0.24);
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.exponentialRampToValueAtTime(0.22, now + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.45);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.46);
       }
 
       function playVictorySound() {
@@ -1953,6 +2105,28 @@
 
         for (let i = startIndex; i < rows.length; i++) {
           const r = rows[i];
+          const typeCol = (r[0] || '').trim().toLowerCase();
+          if (typeCol === 'اختر' || typeCol === 'mcq') {
+            const qText = (r[1] || '').trim();
+            const choices = [(r[2] || '').trim(), (r[3] || '').trim(), (r[4] || '').trim(), (r[5] || '').trim()];
+            if (!qText || choices.some(c => !c)) {
+              skipped++;
+              continue;
+            }
+            questions.push({ qType: 'mcq', question: qText, choices, correctIndex: 0 });
+            continue;
+          }
+          if (typeCol === 'اكمل' || typeCol === 'أكمل' || typeCol === 'fill') {
+            const qText = (r[1] || '').trim();
+            const ansText = (r[2] || '').trim();
+            if (!qText || !ansText) {
+              skipped++;
+              continue;
+            }
+            questions.push({ qType: 'fill', question: qText, choices: [ansText], correctIndex: 0, answer: ansText });
+            continue;
+          }
+
           if (r.length < 6) {
             skipped++;
             continue;
@@ -1964,6 +2138,7 @@
           const c4 = (r[4] || '').trim();
           const ansRaw = normalizeDigits(r[5] || '').trim();
           const ansNum = parseInt(ansRaw, 10);
+          const imageData = (r[6] || '').trim();
 
           const choices = [c1, c2, c3, c4];
           if (!qText || choices.some(c => !c) || Number.isNaN(ansNum) || ansNum < 1 || ansNum > 4) {
@@ -1971,11 +2146,13 @@
             continue;
           }
 
-          questions.push({
+          const qObj = {
             question: qText,
             choices,
             correctIndex: ansNum - 1
-          });
+          };
+          if (imageData) qObj.imageData = imageData;
+          questions.push(qObj);
         }
 
         if (questions.length === 0) {
@@ -1991,14 +2168,28 @@
 
       function downloadCsvTemplate() {
         const bom = '\uFEFF';
-        const lines = [
-          'السؤال,الاختيار الأول,الاختيار الثاني,الاختيار الثالث,الاختيار الرابع,رقم الإجابة الصحيحة',
-          'ما الكوكب الأقرب إلى الشمس؟,عطارد,الزهرة,الأرض,المريخ,1',
-          'ما الوحدة الأساسية لبناء جسم الكائن الحي؟,النسيج,الخلية,العضو,الجهاز,2'
+                const lines = [
+          'السؤال,الخيار 1,الخيار 2,الخيار 3,الخيار 4,الإجابة الصحيحة (1-4),رابط الصورة (اختياري)',
+          'مثال اختبار: ما عاصمة فرنسا?,باريس,لندن,مدريد,روما,1,',
+          'صورة للسؤال (اختياري),خيار 1,خيار 2,خيار 3,خيار 4,2,https://example.com/image.png'
         ];
         const blob = new Blob([bom + lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
         triggerDownload(blob, 'قالب_الاختبار_التفاعلي.csv');
         showToast('تم تنزيل قالب الإكسيل (CSV) بترميز عربي سليم', 'success');
+      }
+
+      function downloadReviewCsvTemplate() {
+        const bom = '\uFEFF';
+        const lines = [
+          'النوع (اختر أو اكمل),السؤال,الإجابة الصحيحة,خيار 2,خيار 3,خيار 4',
+          'اختر,ما المخلوق الحي الذي يصنع غذاءه بنفسه؟,المنتج,المستهلك,المحلل,المفترس',
+          'اختر,ماذا يحدث للماء عندما يتجمد في شقوق الصخور؟,يتمدد ويفتت الصخر,يذيب الصخر,يزيد صلابته,لا يتأثر',
+          'اكمل,تشابك مجموعة من السلاسل الغذائية يسمى ........,الشبكة الغذائية,,,',
+          'اكمل,عملية نقل فتات الصخور والتربة بالرياح والمياه تسمى ........,التعرية,,,'
+        ];
+        const blob = new Blob([bom + lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+        triggerDownload(blob, 'قالب_المراجعة_الشاملة.csv');
+        showToast('تم تنزيل قالب المراجعة الشاملة (ضعه في مجلد exams/مراجعات شاملة)', 'success');
       }
 
       function triggerDownload(blob, filename) {
@@ -2041,6 +2232,140 @@
           }
         } catch (err) {
           console.error('Quiz session save error:', err);
+        }
+      }
+
+      /* ---------------- Exams folder handle (File System Access API) ---------------- */
+      const EXAMS_DB_NAME = 'abdullah_amer_exams_fs_v1';
+      const EXAMS_DB_STORE = 'handles';
+
+      function openExamsDb() {
+        return new Promise((resolve, reject) => {
+          if (!('indexedDB' in window)) { reject(new Error('no indexedDB')); return; }
+          const req = indexedDB.open(EXAMS_DB_NAME, 1);
+          req.onupgradeneeded = () => {
+            const db = req.result;
+            if (!db.objectStoreNames.contains(EXAMS_DB_STORE)) db.createObjectStore(EXAMS_DB_STORE);
+          };
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => reject(req.error || new Error('db error'));
+        });
+      }
+
+      async function saveExamsDirHandle(handle) {
+        try {
+          const db = await openExamsDb();
+          await new Promise((resolve, reject) => {
+            const tx = db.transaction(EXAMS_DB_STORE, 'readwrite');
+            tx.objectStore(EXAMS_DB_STORE).put(handle, 'examsDir');
+            tx.oncomplete = () => resolve();
+            tx.onerror = () => reject(tx.error);
+          });
+          db.close();
+        } catch (e) { console.warn('saveExamsDirHandle failed', e); }
+      }
+
+      async function loadExamsDirHandle() {
+        try {
+          const db = await openExamsDb();
+          const handle = await new Promise((resolve, reject) => {
+            const tx = db.transaction(EXAMS_DB_STORE, 'readonly');
+            const req = tx.objectStore(EXAMS_DB_STORE).get('examsDir');
+            req.onsuccess = () => resolve(req.result || null);
+            req.onerror = () => reject(req.error);
+          });
+          db.close();
+          return handle;
+        } catch (e) { return null; }
+      }
+
+      async function verifyDirPermission(handle, write) {
+        if (!handle) return false;
+        const opts = { mode: write ? 'readwrite' : 'read' };
+        try {
+          if ((await handle.queryPermission(opts)) === 'granted') return true;
+          if ((await handle.requestPermission(opts)) === 'granted') return true;
+        } catch (e) { return false; }
+        return false;
+      }
+
+      async function listExamFilesFromHandle(dirHandle) {
+        const files = [];
+        async function walk(handle, prefix) {
+          for await (const [name, entry] of handle.entries()) {
+            const rel = prefix ? (prefix + '/' + name) : name;
+            if (entry.kind === 'file') {
+              if (/\.(csv|xlsx|xls)$/i.test(name)) {
+                const file = await entry.getFile();
+                files.push({ name, relPath: rel, file });
+              }
+            } else if (entry.kind === 'directory') {
+              await walk(entry, rel);
+            }
+          }
+        }
+        await walk(dirHandle, '');
+        files.sort((a,b) => a.relPath.localeCompare(b.relPath, 'ar'));
+        return files;
+      }
+
+      function getKnownExamFiles() {
+        // Combine scanned dir files (if any) with imported exams' sourceFile names
+        const map = new Map();
+        (state.examsDirFiles || []).forEach(f => {
+          map.set(f.relPath || f.name, { name: f.name, relPath: f.relPath || f.name, size: f.file ? f.file.size : null, source: 'folder' });
+        });
+        (state.exams || []).forEach(ex => {
+          if (ex.sourceFile && !map.has(ex.sourceFile)) {
+            map.set(ex.sourceFile, { name: ex.sourceFile, relPath: ex.sourceFile, size: null, source: 'imported' });
+          }
+        });
+        return Array.from(map.values()).sort((a,b) => (a.relPath||a.name).localeCompare(b.relPath||b.name, 'ar'));
+      }
+
+      async function refreshExamsFromFolder() {
+        // Try File System Access API first
+        if ('showDirectoryPicker' in window) {
+          try {
+            let handle = state.examsDirHandle || await loadExamsDirHandle();
+            let permitted = await verifyDirPermission(handle, false);
+            if (!permitted) {
+              showToast('تم تحديث مجلد exams بنجاح.', 'info');
+              handle = await window.showDirectoryPicker({ mode: 'read' });
+              const ok = await verifyDirPermission(handle, false);
+              if (!ok) { showToast('لم يتم منح إذن الوصول للمجلد.', 'error'); return; }
+            }
+            state.examsDirHandle = handle;
+            await saveExamsDirHandle(handle);
+            const found = await listExamFilesFromHandle(handle);
+            state.examsDirFiles = found.map(x => ({ name: x.name, relPath: x.relPath, file: x.file }));
+            if (found.length === 0) {
+              render();
+              showToast('لم يتم العثور على ملفات CSV/Excel في مجلد exams.', 'error');
+              return;
+            }
+            const files = found.map(x => {
+              try { x.file._relPath = x.relPath; } catch (e) {}
+              return x.file;
+            });
+            await handleFolderFiles(files, { silent: true });
+            render();
+            showToast('تم اكتشاف ' + found.length + ' ملفات في مجلد exams.', 'success');
+            return;
+          } catch (e) {
+            if (e && e.name === 'AbortError') return;
+            console.warn('refreshExamsFromFolder FS API failed', e);
+            // fall through to input picker
+          }
+        }
+        // Fallback: open folder input
+        const folderInput = document.getElementById('folder-input');
+        if (folderInput) {
+          folderInput.dataset.refreshMode = '1';
+          folderInput.value = '';
+          folderInput.click();
+        } else {
+          showToast('فشل في قراءة ملفات مجلد exams.', 'error');
         }
       }
 
@@ -2179,41 +2504,91 @@
         return { icon, color: colorObj.id };
       }
 
-      async function handleFolderFiles(fileList) {
-        const csvFiles = Array.from(fileList || []).filter(f => /\.csv$/i.test(f.name));
-        if (csvFiles.length === 0) {
-          showToast('لم يتم العثور على ملفات CSV داخل المجلد المختار.', 'error');
-          return;
+            async function parseExcelFile(file) {
+        if (typeof XLSX === 'undefined') {
+          return { questions: [], skipped: 0, error: 'فشل في قراءة ملف Excel.' };
         }
+        const buffer = await file.arrayBuffer();
+        const wb = XLSX.read(buffer, { type: 'array' });
+        const sheetName = wb.SheetNames[0];
+        if (!sheetName) return { questions: [], skipped: 0, error: 'ورقة Excel فارغة.' };
+        const ws = wb.Sheets[sheetName];
+        const rows = XLSX.utils.sheet_to_json(ws, { header: 1, defval: '' });
+        // Reuse CSV parsing logic by mapping rows
+        if (!rows || rows.length === 0) return { questions: [], skipped: 0, error: 'ورقة Excel فارغة.' };
+        let startIndex = 0;
+        const firstRow = (rows[0] || []).map(v => String(v ?? '').trim());
+        const firstCol = firstRow[0] || '';
+        const lastColNorm = normalizeDigits(firstRow[5] || '').trim();
+        if (firstCol.includes('السؤال') || (firstRow[5] && String(firstRow[5]).includes('الإجابة')) || !/^[1-4]$/.test(lastColNorm)) {
+          startIndex = 1;
+        }
+        const questions = [];
+        let skipped = 0;
+        for (let i = startIndex; i < rows.length; i++) {
+          const r = (rows[i] || []).map(v => String(v ?? '').trim());
+          if (r.length < 6 || r.every(c => !c)) continue;
+          const qText = r[0] || '';
+          const c1 = r[1] || '';
+          const c2 = r[2] || '';
+          const c3 = r[3] || '';
+          const c4 = r[4] || '';
+          const ansRaw = normalizeDigits(r[5] || '').trim();
+          const ansNum = parseInt(ansRaw, 10);
+          const imageData = r[6] || '';
+          const choices = [c1,c2,c3,c4];
+          if (!qText || choices.some(c => !c) || Number.isNaN(ansNum) || ansNum < 1 || ansNum > 4) { skipped++; continue; }
+          const qObj = { question: qText, choices, correctIndex: ansNum - 1 };
+          if (imageData) qObj.imageData = imageData;
+          questions.push(qObj);
+        }
+        if (questions.length === 0) return { questions: [], skipped, error: 'لم يتم استخراج أي سؤال صالح من ملف Excel.' };
+        return { questions, skipped, error: null };
+      }
 
-        csvFiles.sort((a, b) => a.name.localeCompare(b.name, 'ar'));
+      async function handleFolderFiles(fileList, options = {}) {
+        const silent = Boolean(options && options.silent);
+        const examFiles = Array.from(fileList || []).filter(f => /\.(csv|xlsx|xls)$/i.test(f.name));
+        if (examFiles.length === 0) {
+          if (!silent) showToast('لم يتم استخراج أي سؤال صالح من الملفات (CSV أو Excel).', 'error');
+          return { added: 0, updated: 0, failed: 0, total: 0 };
+        }
+        examFiles.sort((a, b) => a.name.localeCompare(b.name, 'ar'));
 
         let added = 0;
         let updated = 0;
         let failed = 0;
 
-        for (const file of csvFiles) {
+        for (const file of examFiles) {
           try {
-            const text = await decodeCsvFile(file);
-            const parsed = parseExamCsv(text);
+            const parsed = /\.csv$/i.test(file.name)
+              ? parseExamCsv(await decodeCsvFile(file))
+              : await parseExcelFile(file);
             if (parsed.error) {
               failed++;
               continue;
             }
             const className = cleanClassName(file.name);
+            const relPath = (file._relPath || file.webkitRelativePath || file.name || '').toLowerCase();
+            const isReview = /مراجعات|reviews/.test(relPath) || state.currentFolderId === REVIEWS_FOLDER_ID || parsed.questions.some(q => q.qType === 'fill');
             const existing = state.exams.find(ex => ex.name === className || (ex.sourceFile && ex.sourceFile === file.name));
             if (existing) {
               existing.questions = parsed.questions;
               existing.sourceFile = file.name;
+              if (isReview) {
+                existing.isReview = true;
+                existing.folderId = REVIEWS_FOLDER_ID;
+              }
               updated++;
             } else {
               const { icon, color } = pickNextIconAndColor(state.exams);
               state.exams.push({
                 id: uid(),
                 name: className,
-                icon,
+                icon: isReview ? '📚' : icon,
                 color,
-                folderId: state.currentFolderId || null,
+                isReview,
+                folderId: isReview ? REVIEWS_FOLDER_ID : (state.currentFolderId || null),
                 sourceFile: file.name,
                 questions: parsed.questions,
                 lastResult: null
@@ -2228,15 +2603,19 @@
         saveToStorage();
         render();
 
-        if (added + updated > 0) {
-          const parts = [];
-          if (added > 0) parts.push('إضافة ' + added);
-          if (updated > 0) parts.push('تحديث ' + updated);
-          if (failed > 0) parts.push('تخطي ' + failed);
-          showToast('تم سحب مجلد الشيتات (' + parts.join('، ') + ')', 'success');
-        } else {
-          showToast('تعذر قراءة الأسئلة من ملفات CSV في المجلد.', 'error');
+        const stats = { added, updated, failed, total: examFiles.length };
+        if (!silent) {
+          if (added + updated > 0) {
+            const parts = [];
+            if (added > 0) parts.push('أضيف ' + added);
+            if (updated > 0) parts.push('حُدث ' + updated);
+            if (failed > 0) parts.push('فشل ' + failed);
+            showToast('تم معالجة الملفات (' + parts.join('، ') + ')', 'success');
+          } else {
+            showToast('فشل معالجة الملفات، لا توجد أسئلة صالحة.', 'error');
+          }
         }
+        return stats;
       }
 
       /* ---------------- Folders Management ---------------- */
@@ -2306,6 +2685,30 @@
         };
       }
 
+      function createManualQuestion() {
+        return {
+          id: uid(),
+          text: '',
+          options: ['', '', '', ''],
+          correctIndex: 0,
+          imageData: '',
+          imageName: ''
+        };
+      }
+
+      function openManualExamModal() {
+        const auto = pickNextIconAndColor(state.exams);
+        state.modal = {
+          type: 'manualExam',
+          name: '',
+          icon: auto.icon,
+          color: auto.color,
+          targetFolderId: state.currentFolderId || 'root',
+          questions: [createManualQuestion()]
+        };
+        renderModal();
+      }
+
       function openMultiModal() {
         const rows = [];
         state.modal = { type: 'multi', targetFolderId: state.currentFolderId || 'root', rows };
@@ -2315,9 +2718,106 @@
         renderModal();
       }
 
+      function syncManualModalFromDom() {
+        if (!state.modal || state.modal.type !== 'manualExam') return;
+        const nameEl = document.getElementById('manual-exam-name');
+        if (nameEl) state.modal.name = nameEl.value;
+        const folderEl = document.getElementById('manual-exam-folder');
+        if (folderEl) state.modal.targetFolderId = folderEl.value;
+        state.modal.questions.forEach(q => {
+          const textEl = document.querySelector('[data-action="manual-q-text"][data-qid="' + q.id + '"]');
+          if (textEl) q.text = textEl.value;
+          q.options = [0,1,2,3].map(oi => {
+            const optEl = document.querySelector('[data-action="manual-opt"][data-qid="' + q.id + '"][data-oi="' + oi + '"]');
+            return optEl ? optEl.value : (q.options[oi] || '');
+          });
+          const checked = document.querySelector('[data-action="manual-correct"][data-qid="' + q.id + '"]:checked');
+          if (checked) q.correctIndex = Number(checked.getAttribute('data-oi'));
+        });
+      }
+
       function closeModal() {
         state.modal = null;
         renderModal();
+      }
+
+      /* ---------------- Question Timer ---------------- */
+      function getQuestionDuration() {
+        return Math.max(5, Number(state.settings && state.settings.questionTime) || 15);
+      }
+
+      window.setQuestionDuration = function(val) {
+        const sec = Math.max(5, Math.min(600, parseInt(val, 10) || 15));
+        state.settings.questionTime = sec;
+        saveToStorage();
+        if (state.view === 'quiz' && !state.quiz.completed && !state.quiz.answers[state.quiz.currentIndex]) {
+          state.quiz.timeLeft = sec;
+          updateQuestionTimerUI();
+          startQuestionTimer();
+        }
+        showToast('تم ضبط وقت السؤال على ' + sec + ' ثانية', 'success');
+      };
+
+      function clearQuestionTimer() {
+        if (questionTimerId) {
+          clearInterval(questionTimerId);
+          questionTimerId = null;
+        }
+      }
+
+      function triggerTimeUpEffects() {
+        playTimeUpBeep();
+        document.body.classList.add('timeup-flash');
+      }
+
+      function startQuestionTimer() {
+        clearQuestionTimer();
+        if (state.view !== 'quiz') return;
+        const qIdx = state.quiz.currentIndex;
+        const q = state.quiz.questions[qIdx];
+        if (!q) return;
+        if (state.quiz.answers[qIdx] || state.quiz.completed) {
+          updateTimerPill();
+          return;
+        }
+        if (typeof state.quiz.timeLeft !== 'number' || state.quiz.timeLeft < 0) state.quiz.timeLeft = getQuestionDuration();
+        if (state.quiz.timeLeft === 0) {
+          // Time already ended for this question: keep red background, no beep/countdown restart.
+          document.body.classList.add('timeup-flash');
+          updateTimerPill();
+          return;
+        }
+        document.body.classList.remove('timeup-flash');
+        questionTimerKey = qIdx + ':' + (state.quiz.timerKey || 0);
+        updateTimerPill();
+        questionTimerId = setInterval(() => {
+          if (state.view !== 'quiz') { clearQuestionTimer(); return; }
+          const curKey = state.quiz.currentIndex + ':' + (state.quiz.timerKey || 0);
+          if (curKey !== questionTimerKey) { clearQuestionTimer(); return; }
+          if (state.quiz.answers[state.quiz.currentIndex] || state.quiz.completed) { clearQuestionTimer(); return; }
+          state.quiz.timeLeft = Math.max(0, (state.quiz.timeLeft || 0) - 1);
+          updateTimerPill();
+          if (state.quiz.timeLeft <= 0) {
+            clearQuestionTimer();
+            triggerTimeUpEffects();
+          }
+        }, 1000);
+      }
+
+      function updateTimerPill() {
+        const pill = document.getElementById('question-timer-pill');
+        if (!pill) return;
+        const qIdx = state.quiz.currentIndex;
+        const answered = Boolean(state.quiz.answers[qIdx]);
+        const sec = Math.max(0, Number(state.quiz.timeLeft || 0));
+        pill.textContent = answered ? '✓ تم الإجابة' : ('⏱ ' + sec + ' ث');
+        pill.classList.toggle('danger', !answered && sec <= 5);
+      }
+
+      function resetQuestionTimerForCurrentQuestion() {
+        document.body.classList.remove('timeup-flash');
+        state.quiz.timeLeft = getQuestionDuration();
+        state.quiz.timerKey = (state.quiz.timerKey || 0) + 1;
       }
 
       /* ---------------- Quiz Lifecycle ---------------- */
@@ -2327,7 +2827,12 @@
           showToast('هذا الاختبار لا يحتوي على أسئلة.', 'error');
           return;
         }
+        if (exam.isReview || exam.folderId === REVIEWS_FOLDER_ID) {
+          startReview(exam);
+          return;
+        }
         getAudioContext();
+        document.body.classList.remove('timeup-flash');
         const qList = state.settings.shuffle ? shuffleArray(exam.questions) : exam.questions.slice();
         state.view = 'quiz';
         state.activeExamId = exam.id;
@@ -2341,10 +2846,13 @@
           maxStreak: 0,
           lastAnimatedIndex: null,
           animateSlide: true,
-          completed: false
+          completed: false,
+          timeLeft: getQuestionDuration(),
+          timerKey: 0
         };
         saveQuizSession();
         render();
+        startQuestionTimer();
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
 
@@ -2352,6 +2860,10 @@
         if (state.view !== 'quiz') return;
         const q = state.quiz.questions[qIndex];
         if (!q || state.quiz.answers[qIndex]) return;
+        if (qIndex === state.quiz.currentIndex) {
+          clearQuestionTimer();
+          document.body.classList.remove('timeup-flash');
+        }
 
         const isCorrect = optIndex === q.correctIndex;
         const feedbackMsg = isCorrect
@@ -2407,8 +2919,10 @@
         state.quiz.currentIndex = idx;
         state.quiz.lastAnimatedIndex = null;
         state.quiz.animateSlide = true;
+        resetQuestionTimerForCurrentQuestion();
         saveQuizSession();
         render();
+        startQuestionTimer();
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
 
@@ -2430,6 +2944,8 @@
       }
 
       function finishQuiz() {
+        clearQuestionTimer();
+        document.body.classList.remove('timeup-flash');
         const total = state.quiz.questions.length;
         const percent = Math.round((state.quiz.score / total) * 100);
         const exam = state.exams.find(e => e.id === state.activeExamId);
@@ -2497,6 +3013,11 @@
               <span>🎡</span>
               <span>العجلة</span>
             </a>
+            <label class="ctrl-btn" style="cursor:pointer;" title="تغيير وقت كل سؤال بالثواني">
+              <span>⏱️ الوقت:</span>
+              <input type="number" min="5" max="600" step="5" value="${getQuestionDuration()}" onchange="setQuestionDuration(this.value)" style="width:54px;text-align:center;font-weight:900;border-radius:6px;border:1px solid rgba(255,255,255,0.35);background:rgba(255,255,255,0.15);color:#fff;padding:2px 4px;">
+              <span>ث</span>
+            </label>
             <button type="button" class="ctrl-btn ${state.settings.shuffle ? 'active' : ''}" data-action="toggle-shuffle" title="خلط ترتيب الأسئلة عشوائياً">
               <span>🔀</span>
               <span>خلط الأسئلة: ${state.settings.shuffle ? 'مفعّل' : 'متوقف'}</span>
@@ -2548,9 +3069,40 @@
         `;
       }
 
+      function renderExamsFilesPanel() {
+        const files = getKnownExamFiles();
+        const hasHandle = Boolean(state.examsDirHandle);
+        return `
+          <div class="exams-files-panel">
+            <div style="display:flex;justify-content:space-between;gap:10px;align-items:flex-start;flex-wrap:wrap;margin-bottom:10px;">
+              <div>
+                <h3 style="margin:0 0 4px;">ملفات مجلد الاختبارات (مجلد exams)</h3>
+                <div style="color:var(--text-secondary);font-size:0.9rem;font-weight:700;">
+                                  ${files.length > 0 ? `تم اكتشاف ${files.length} ملف/ملفات.` : 'لا توجد ملفات حالياً. اضغط "تحديث من مجلد exams" لاكتشاف الملفات.'}
+                                  ${hasHandle ? ' ✓ المجلد محفوظ ومتاح للتحديث التلقائي.' : ''}
+                </div>
+              </div>
+              <button type="button" class="btn btn-amber btn-sm" data-action="refresh-exams-folder">تحديث الآن</button>
+            </div>
+            ${files.length > 0 ? `
+              <ul class="exam-file-list">
+                ${files.map(f => `
+                  <li title="${escapeHtml(f.relPath || f.name)}">
+                    <span class="file-name">${escapeHtml(f.relPath || f.name)}</span>
+                    <span class="file-meta">${f.size ? (Math.max(1, Math.round(f.size/1024)) + ' KB') : (f.source === 'imported' ? 'مستورد' : '')}</span>
+                  </li>
+                `).join('')}
+              </ul>
+            ` : `<div style="color:var(--text-muted);font-weight:700;">تنبيه: لا توجد ملفات اختبار في مجلد exams على جهازك. لإضافة اختبارات، استخدم زر "تحديث من مجلد exams" أو أضف ملفات CSV/Excel يدوياً لمجلد "exams" بجانب ملف المسابقات.</div>`}
+          </div>
+        `;
+      }
+
+      const REVIEWS_FOLDER_ID = '__reviews__';
+
       function renderFolderNavBar() {
-        if (state.folders.length === 0 && !state.currentFolderId) return '';
-        const rootCount = getExamsInFolder(null).length;
+        const rootCount = state.exams.length;
+        const reviewsCount = state.exams.filter(ex => ex.isReview || ex.folderId === REVIEWS_FOLDER_ID).length;
         const chipsHtml = state.folders.map(f => {
           const cnt = getExamsInFolder(f.id).length;
           const isActive = state.currentFolderId === f.id;
@@ -2585,119 +3137,102 @@
               <span>الصفحة الرئيسية</span>
               <span class="folder-chip-count">${rootCount}</span>
             </button>
+            <button
+              type="button"
+              class="folder-chip ${state.currentFolderId === REVIEWS_FOLDER_ID ? 'active' : ''}"
+              data-action="open-app-folder"
+              data-folder-id="${REVIEWS_FOLDER_ID}"
+              data-drop-folder="${REVIEWS_FOLDER_ID}"
+              title="مراجعات شاملة تفاعلية (اختر وأكمل)"
+            >
+              <span>📚</span>
+              <span>مراجعات شاملة</span>
+              <span class="folder-chip-count">${reviewsCount}</span>
+            </button>
             ${chipsHtml}
           </nav>
         `;
       }
 
       function renderHome() {
-        if (state.currentFolderId && !state.folders.some(f => f.id === state.currentFolderId)) {
+        if (state.currentFolderId && state.currentFolderId !== REVIEWS_FOLDER_ID && !state.folders.some(f => f.id === state.currentFolderId)) {
+          // إعادة توزيع exams القديمة إلى المجلد الرئيسي
+          state.exams.forEach(ex => {
+            if (ex.folderId === state.currentFolderId) {
+              ex.folderId = null;
+            }
+          });
           state.currentFolderId = null;
         }
-
-        const activeFolder = state.currentFolderId
+        const isReviewsView = state.currentFolderId === REVIEWS_FOLDER_ID;
+        const activeFolder = (!isReviewsView && state.currentFolderId)
           ? state.folders.find(f => f.id === state.currentFolderId)
           : null;
 
-        const visibleExams = getExamsInFolder(state.currentFolderId);
+        const visibleExams = isReviewsView
+          ? state.exams.filter(ex => ex.isReview || ex.folderId === REVIEWS_FOLDER_ID)
+          : getExamsInFolder(state.currentFolderId);
         let mainContentHtml = '';
 
-        if (activeFolder) {
-          const fCol = getColorObj(activeFolder.color);
-          mainContentHtml = `
-            <div class="folder-banner" style="--card-accent:${fCol.main}; --card-accent-dark:${fCol.dark};">
-              <div class="folder-banner-info">
-                <div class="folder-banner-icon">${escapeHtml(activeFolder.icon || '📁')}</div>
-                <div>
-                  <h2 style="font-size:1.5rem;font-weight:800;">${escapeHtml(activeFolder.name)}</h2>
-                  <div style="opacity:0.92;font-weight:700;">يحتوي على ${visibleExams.length} اختبارات</div>
-                </div>
-              </div>
-              <div class="action-group">
-                <button type="button" class="btn btn-outline btn-sm" data-action="open-app-folder" data-folder-id="root">➡ العودة للصفحة الرئيسية</button>
-                <button type="button" class="btn btn-outline btn-sm" data-action="edit-folder" data-folder-id="${activeFolder.id}">✏️ تعديل المجلد</button>
-                <button type="button" class="btn btn-danger-soft btn-sm" data-action="ask-delete-folder" data-folder-id="${activeFolder.id}">🗑️ حذف المجلد</button>
-              </div>
-            </div>
-            ${visibleExams.length === 0 ? `
+        if (isReviewsView) {
+          const reviewsHtml = visibleExams.length === 0 ? `
               <div class="empty-state">
-                <div class="empty-emoji">${escapeHtml(activeFolder.icon || '📁')}</div>
-                <h2>هذا المجلد فارغ حالياً</h2>
-                <p>يمكنك إضافة اختبارات مباشرة داخل هذا المجلد، أو العودة للرئيسية وسحب أي اختبار وإفلاته فوق اسم المجلد.</p>
+                <div class="empty-emoji">📚</div>
+                <h2>لا توجد مراجعات شاملة حالياً</h2>
+                <p>قم بتنزيل قالب الإكسيل وتعبئته بأسئلة (اختر) و (اكمل)، ثم ضعه داخل مجلد <strong>exams/مراجعات شاملة</strong> واضغط تحديث.</p>
                 <div class="action-group" style="justify-content:center;">
-                  <button type="button" class="btn btn-primary" data-action="open-multi">➕ إنشاء اختبارات هنا</button>
-                  <button type="button" class="btn btn-outline" data-action="open-app-folder" data-folder-id="root">🏠 العودة للرئيسية</button>
+                  <button type="button" class="btn btn-amber" data-action="download-review-template">📥 تنزيل قالب إكسيل المراجعات (CSV)</button>
+                  <button type="button" class="btn btn-primary" data-action="refresh-exams-folder">🔄 تحديث من مجلد exams</button>
                 </div>
               </div>
             ` : `
+              <div class="section-head">
+                <div class="section-title">
+                  <span>📚 المراجعات الشاملة التفاعلية</span>
+                  <span class="count-badge">${visibleExams.length} مراجعة</span>
+                </div>
+              </div>
               <div class="exams-grid">
                 ${visibleExams.map(renderExamCard).join('')}
               </div>
-            `}
-          `;
-        } else {
-          const foldersSectionHtml = state.folders.length > 0 ? `
-            <div class="section-head">
-              <div class="section-title">
-                <span>📂 المجلدات</span>
-                <span class="count-badge">${state.folders.length} مجلد</span>
-              </div>
-              <span style="font-size:0.92rem;color:var(--text-secondary);font-weight:700;">💡 اسحب أي بطاقة اختبار وأفلتها داخل أي مجلد</span>
-            </div>
-            <div class="folders-grid">
-              ${state.folders.map(folder => {
-                const fCol = getColorObj(folder.color);
-                const count = getExamsInFolder(folder.id).length;
-                return `
-                  <article class="folder-card" data-drop-folder="${folder.id}" style="--card-accent:${fCol.main}; --card-accent-dark:${fCol.dark};">
-                    <div class="folder-card-main" data-action="open-app-folder" data-folder-id="${folder.id}">
-                      <div class="folder-icon-box">${escapeHtml(folder.icon || '📁')}</div>
-                      <div>
-                        <h3 class="folder-card-title">${escapeHtml(folder.name)}</h3>
-                        <div class="folder-card-count">${count} ${count === 1 ? 'اختبار' : 'اختبارات'}</div>
-                      </div>
-                    </div>
-                    <div class="folder-card-actions">
-                      <button type="button" class="folder-open-btn" data-action="open-app-folder" data-folder-id="${folder.id}">
-                        <span>📂</span>
-                        <span>فتح المجلد</span>
-                      </button>
-                      <button type="button" class="icon-action-btn" data-action="edit-folder" data-folder-id="${folder.id}" title="تعديل المجلد">✏️</button>
-                      <button type="button" class="icon-action-btn delete" data-action="ask-delete-folder" data-folder-id="${folder.id}" title="حذف المجلد">🗑️</button>
-                    </div>
-                  </article>
-                `;
-              }).join('')}
-            </div>
-          ` : '';
+            `;
 
-          let examsSectionHtml = '';
-          if (state.exams.length === 0) {
-            examsSectionHtml = `
-              <div class="empty-state">
-                <div class="empty-emoji">🎓</div>
-                <h2>مرحباً بك في منصة الاختبارات التفاعلية</h2>
-                <p>ابدأ بإنشاء عدة اختبارات دفعة واحدة بأيقونات وألوان مختلفة، أو افتح مجلد <strong>exams</strong>، أو أنشئ مجلدات لتنظيم فصولك.</p>
-                <div class="action-group" style="justify-content:center;">
-                  <button type="button" class="btn btn-primary" data-action="open-multi">➕ إنشاء اختبارات متعددة</button>
-                  <button type="button" class="btn btn-emerald" data-action="open-folder">📂 فتح مجلد الشيتات (exams)</button>
-                  <button type="button" class="btn btn-indigo" data-action="new-folder">📁 إنشاء مجلد جديد</button>
+          mainContentHtml = `
+            <div class="folder-banner" style="--card-accent:#6049d1; --card-accent-dark:#4432a4;">
+              <div class="folder-banner-info">
+                <div class="folder-banner-icon">📚</div>
+                <div>
+                  <h2 style="font-size:1.5rem;font-weight:800;">مراجعات شاملة</h2>
+                  <div style="opacity:0.92;font-weight:700;">أسئلة اختر وأكمل تفاعلية (بحد أقصى ٨ أسئلة في الصفحة مع مؤقت قابل للتعديل)</div>
                 </div>
               </div>
-            `;
-          } else if (visibleExams.length === 0) {
-            examsSectionHtml = `
-              <div class="empty-state" style="padding:30px 20px;">
-                <div class="empty-emoji" style="font-size:46px;">✅</div>
-                <h2>جميع الاختبارات منظمة داخل المجلدات</h2>
-                <p style="margin-bottom:0;">افتح أي مجلد بالأعلى لعرض اختباراته، أو اسحب أي اختبار إلى «الصفحة الرئيسية» لإظهاره هنا.</p>
+              <div class="action-group">
+                <button type="button" class="btn btn-amber btn-sm" data-action="download-review-template">📥 تنزيل قالب إكسيل المراجعات (CSV)</button>
+                <button type="button" class="btn btn-outline btn-sm" data-action="refresh-exams-folder">🔄 تحديث من مجلد exams</button>
+                <button type="button" class="btn btn-outline btn-sm" data-action="open-app-folder" data-folder-id="root">🏠 الصفحة الرئيسية</button>
               </div>
-            `;
-          } else {
-            examsSectionHtml = `
+            </div>
+            ${reviewsHtml}
+          `;
+        } else if (activeFolder) {
+          const fCol = getColorObj(activeFolder.color);
+          const folderExamsHtml = visibleExams.length === 0 ? `
+              <div class="empty-state">
+                <div class="empty-emoji">${escapeHtml(activeFolder.icon || '??')}</div>
+                <h2>لا توجد اختبارات حالياً</h2>
+                <p>يمكنك إضافة اختبارات من ملفات Excel/CSV أو إنشاؤها يدوياً.</p>
+                <div class="action-group" style="justify-content:center;">
+                                  <button type="button" class="btn btn-primary" data-action="open-multi">+ إنشاء اختبارات متعددة</button>
+                                  <button type="button" class="btn btn-emerald" data-action="open-manual-exam">+ إضافة اختبار يدوي</button>
+                                  <button type="button" class="btn btn-amber" data-action="refresh-exams-folder">تحديث من مجلد exams</button>
+                                  <button type="button" class="btn btn-outline" data-action="open-folder">فتح ملف الاختبارات</button>
+                                  <button type="button" class="btn btn-indigo" data-action="new-folder">+ مجلد جديد</button>
+                </div>
+              </div>
+            ` : `
               <div class="section-head">
                 <div class="section-title">
-                  <span>📚 ${state.folders.length > 0 ? 'اختبارات الصفحة الرئيسية' : 'الفصول والاختبارات المتاحة'}</span>
+                  <span>محتويات المجلد: ${escapeHtml(activeFolder.name)}</span>
                   <span class="count-badge">${visibleExams.length} اختبار</span>
                 </div>
               </div>
@@ -2705,9 +3240,50 @@
                 ${visibleExams.map(renderExamCard).join('')}
               </div>
             `;
-          }
 
-          mainContentHtml = foldersSectionHtml + examsSectionHtml;
+          mainContentHtml = `
+            <div class="folder-banner" style="--card-accent:${fCol.main}; --card-accent-dark:${fCol.dark};">
+              <div class="folder-banner-info">
+                <div class="folder-banner-icon">${escapeHtml(activeFolder.icon || '??')}</div>
+                <div>
+                  <h2 style="font-size:1.5rem;font-weight:800;">${escapeHtml(activeFolder.name)}</h2>
+                  <div style="opacity:0.92;font-weight:700;">إجمالي ${visibleExams.length} اختبار</div>
+                </div>
+              </div>
+              <div class="action-group">
+                <button type="button" class="btn btn-outline btn-sm" data-action="open-app-folder" data-folder-id="root">فتح المجلد الرئيسي</button>
+                <button type="button" class="btn btn-outline btn-sm" data-action="edit-folder" data-folder-id="${activeFolder.id}">تعديل اسم المجلد</button>
+                <button type="button" class="btn btn-danger-soft btn-sm" data-action="ask-delete-folder" data-folder-id="${activeFolder.id}">حذف المجلد</button>
+              </div>
+            </div>
+            ${folderExamsHtml}
+          `;
+        } else {
+          const allExams = state.exams || [];
+          mainContentHtml = allExams.length === 0 ? `
+              <div class="empty-state">
+                <div class="empty-emoji">📝</div>
+                <h2>لا توجد اختبارات حالياً</h2>
+                <p>يمكنك إضافة اختبارات من ملفات Excel/CSV أو إنشاؤها يدوياً.</p>
+                <div class="action-group" style="justify-content:center;">
+                  <button type="button" class="btn btn-primary" data-action="open-multi">+ إنشاء اختبارات متعددة</button>
+                  <button type="button" class="btn btn-emerald" data-action="open-manual-exam">+ إضافة اختبار يدوي</button>
+                  <button type="button" class="btn btn-amber" data-action="refresh-exams-folder">تحديث من مجلد exams</button>
+                  <button type="button" class="btn btn-outline" data-action="open-folder">فتح ملف الاختبارات</button>
+                  <button type="button" class="btn btn-indigo" data-action="new-folder">+ مجلد جديد</button>
+                </div>
+              </div>
+            ` : `
+              <div class="section-head">
+                <div class="section-title">
+                  <span>جميع الاختبارات المتاحة</span>
+                  <span class="count-badge">${allExams.length} اختبار</span>
+                </div>
+              </div>
+              <div class="exams-grid">
+                ${allExams.map(renderExamCard).join('')}
+              </div>
+            `;
         }
 
         return `
@@ -2729,17 +3305,25 @@
             <section class="action-bar">
               <div class="action-group">
                 <button type="button" class="btn btn-indigo" data-action="new-folder">
-                  <span>📁</span>
-                  <span>مجلد جديد</span>
-                </button>
-                <button type="button" class="btn btn-primary" data-action="open-multi">
-                  <span>➕</span>
-                  <span>إنشاء اختبارات متعددة</span>
-                </button>
-                <button type="button" class="btn btn-emerald" data-action="open-folder">
-                  <span>📂</span>
-                  <span>فتح مجلد الشيتات (exams)</span>
-                </button>
+                                  <span>+</span>
+                                  <span>مجلد جديد</span>
+                                </button>
+                                <button type="button" class="btn btn-primary" data-action="open-multi">
+                                  <span>+</span>
+                                  <span>إنشاء اختبارات متعددة</span>
+                                </button>
+                                <button type="button" class="btn btn-emerald" data-action="open-manual-exam">
+                                  <span>+</span>
+                                  <span>إضافة اختبار يدوي</span>
+                                </button>
+                                <button type="button" class="btn btn-amber" data-action="refresh-exams-folder">
+                                  <span>🔄</span>
+                                  <span>تحديث من مجلد exams</span>
+                                </button>
+                                <button type="button" class="btn btn-outline" data-action="open-folder">
+                                  <span>📁</span>
+                                  <span>فتح ملف الاختبارات</span>
+                                </button>
                 <button type="button" class="btn btn-amber" data-action="download-template">
                   <span>📥</span>
                   <span>تنزيل قالب الإكسيل (CSV)</span>
@@ -2752,6 +3336,8 @@
                 </button>
               </div>
             </section>
+
+            ${renderExamsFilesPanel()}
 
             ${renderFolderNavBar()}
             ${mainContentHtml}
@@ -2857,7 +3443,13 @@
                     <div style="font-size:0.9rem;color:#cbd5e1;font-weight:700;">منصة الأستاذ عبدالله عامر</div>
                   </div>
                 </div>
+
                 <div class="quiz-toolbar-btns">
+                  <label class="btn btn-outline btn-sm" style="display:inline-flex;align-items:center;gap:5px;cursor:pointer;" title="تغيير وقت كل سؤال بالثواني">
+                    <span>⏱️</span>
+                    <input type="number" min="5" max="600" step="5" value="${getQuestionDuration()}" onchange="setQuestionDuration(this.value)" style="width:50px;text-align:center;font-weight:900;border-radius:6px;border:1px solid rgba(255,255,255,0.35);background:rgba(255,255,255,0.15);color:#fff;padding:1px 3px;">
+                    <span>ث</span>
+                  </label>
                   <a href="./نقاط.html" class="btn btn-emerald btn-sm" style="text-decoration:none;" title="الذهاب للنقاط مع حفظ مكان السؤال الحالي">🏎️ النقاط</a>
                   <a href="./عجلة الاختيار.html" class="btn btn-amber btn-sm" style="text-decoration:none;" title="الذهاب للعجلة مع حفظ مكان السؤال الحالي">🎡 العجلة</a>
                   <button type="button" class="btn btn-outline btn-sm" data-action="toggle-shuffle">
@@ -2885,7 +3477,10 @@
 
               <div class="${boxCls}">
                 <div class="question-header-row">
-                  <span class="question-num-tag">السؤال رقم ${qIdx + 1} من ${total}</span>
+                  <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+                    <span class="question-num-tag">السؤال رقم ${qIdx + 1} من ${total}</span>
+                    <div class="timer-pill" id="question-timer-pill" aria-live="polite">⏱️ 15 ث</div>
+                  </div>
                   ${isAnswered ? `
                     <span class="question-status-pill ${ans.isCorrect ? 'ok' : 'err'}">
                       ${ans.isCorrect ? '✓ إجابة صحيحة' : '✕ إجابة خاطئة'}
@@ -2893,6 +3488,11 @@
                   ` : ''}
                 </div>
                 <div class="question-text">${escapeHtml(q.question)}</div>
+                ${q.imageData ? `
+                  <div class="question-image-wrap">
+                    <img src="${q.imageData}" alt="صورة السؤال" loading="lazy" />
+                  </div>
+                ` : ''}
 
                 <div class="options-grid">
                   ${q.choices.map((choice, optIdx) => {
@@ -2954,12 +3554,336 @@
         `;
       }
 
+      /* ---------------- Interactive Review Mode (Max 8 Qs/page, MCQ & Fill only) ---------------- */
+      let revTimerId = null;
+      const REV_LETTERS = ['أ', 'ب', 'ج', 'د'];
+
+      function clearRevTimer() {
+        if (revTimerId) { clearInterval(revTimerId); revTimerId = null; }
+      }
+
+      function buildReviewPages(exam) {
+        const mcqs = [];
+        const fills = [];
+        (exam.questions || []).forEach(q => {
+          if (q.qType === 'fill') {
+            fills.push({ question: q.question, answer: q.answer || (q.choices && q.choices[0]) || '' });
+          } else {
+            mcqs.push({
+              question: q.question,
+              choices: [...(q.choices || [])],
+              correctIndex: typeof q.correctIndex === 'number' ? q.correctIndex : 0
+            });
+          }
+        });
+        const pages = [];
+        const MAX_PER_PAGE = 8;
+        for (let i = 0; i < mcqs.length; i += MAX_PER_PAGE) {
+          const chunk = mcqs.slice(i, i + MAX_PER_PAGE);
+          pages.push({
+            title: 'تحدي الاختيار',
+            sub: 'اختر الإجابة الصحيحة',
+            type: 'mcq',
+            items: chunk,
+            start: i
+          });
+        }
+        for (let i = 0; i < fills.length; i += MAX_PER_PAGE) {
+          const chunk = fills.slice(i, i + MAX_PER_PAGE);
+          pages.push({
+            title: 'مهمة الكلمات',
+            sub: 'أكمل الفراغات من بنك الكلمات',
+            type: 'fill',
+            items: chunk.map(x => x.question),
+            bank: chunk.map(x => x.answer),
+            start: i
+          });
+        }
+        return pages;
+      }
+
+      function freshRevPageState(p) {
+        const order = p.type === 'mcq'
+          ? p.items.map(q => {
+              const idxs = [0, 1, 2, 3].slice(0, q.choices.length);
+              return shuffleArray(idxs);
+            })
+          : null;
+        return {
+          duration: 300,
+          left: 300,
+          deadline: null,
+          started: false,
+          paused: false,
+          done: false,
+          manual: false,
+          solved: {},
+          wrong: {},
+          locked: {},
+          cur: null,
+          score: 0,
+          order
+        };
+      }
+
+      function startReview(exam) {
+        clearQuestionTimer();
+        clearRevTimer();
+        const pages = buildReviewPages(exam);
+        if (pages.length === 0) {
+          showToast('لا توجد أسئلة اختر أو أكمل صالحة في هذه المراجعة.', 'error');
+          return;
+        }
+        state.activeExamId = exam.id;
+        state.view = 'review';
+        state.review = {
+          examName: exam.name,
+          pages,
+          page: 0,
+          states: pages.map(freshRevPageState)
+        };
+        revTimerId = setInterval(revTick, 250);
+        render();
+      }
+
+      function revTick() {
+        if (state.view !== 'review' || !state.review) { clearRevTimer(); return; }
+        const s = state.review.states[state.review.page];
+        if (!s || !s.deadline || s.done) return;
+        const newLeft = Math.max(0, Math.ceil((s.deadline - Date.now()) / 1000));
+        if (newLeft !== s.left) {
+          s.left = newLeft;
+          const clk = document.getElementById('rev-clock');
+          const tmr = document.getElementById('rev-timer');
+          if (clk) clk.textContent = String(Math.floor(s.left / 60)).padStart(2, '0') + ':' + String(s.left % 60).padStart(2, '0');
+          if (tmr) tmr.classList.toggle('warn', s.done || s.left <= 60);
+        }
+        if (s.left <= 0) {
+          s.done = true; s.deadline = null; s.paused = false; s.manual = false;
+          playWrongSound();
+          render();
+        }
+      }
+
+      window.revAdjTime = function(deltaMin) {
+        if (!state.review) return;
+        const s = state.review.states[state.review.page];
+        if (s.started || s.done) return;
+        const next = Math.max(60, Math.min(1800, s.duration + deltaMin * 60));
+        s.duration = next;
+        s.left = next;
+        render();
+      };
+
+      window.revStart = function() {
+        if (!state.review) return;
+        getAudioContext();
+        const s = state.review.states[state.review.page];
+        if (s.started || s.done) return;
+        s.started = true;
+        s.deadline = Date.now() + s.left * 1000;
+        render();
+      };
+
+      window.revTogglePause = function() {
+        if (!state.review) return;
+        const s = state.review.states[state.review.page];
+        if (!s.started || s.done) return;
+        if (s.paused) {
+          s.deadline = Date.now() + s.left * 1000;
+          s.paused = false;
+        } else {
+          s.left = Math.max(0, Math.ceil((s.deadline - Date.now()) / 1000));
+          s.deadline = null;
+          s.paused = true;
+        }
+        render();
+      };
+
+      window.revStopSheet = function() {
+        if (!state.review) return;
+        const s = state.review.states[state.review.page];
+        if (!s.started || s.done) return;
+        if (!confirm('إنهاء هذه الورقة نهائياً؟')) return;
+        s.done = true; s.deadline = null; s.paused = false; s.manual = true;
+        playWrongSound();
+        render();
+      };
+
+      window.revGo = function(delta) {
+        if (!state.review) return;
+        const next = state.review.page + delta;
+        if (next < 0 || next >= state.review.pages.length) return;
+        state.review.page = next;
+        render();
+      };
+
+      window.revResetPage = function() {
+        if (!state.review) return;
+        if (!confirm('إعادة هذه الصفحة من البداية؟')) return;
+        const p = state.review.pages[state.review.page];
+        state.review.states[state.review.page] = freshRevPageState(p);
+        render();
+      };
+
+      window.revExit = function() {
+        clearRevTimer();
+        state.view = 'home';
+        render();
+      };
+
+      window.revChooseMcq = function(i, j) {
+        const rv = state.review; if (!rv) return;
+        const p = rv.pages[rv.page], s = rv.states[rv.page];
+        if (s.locked[i] || s.paused) return;
+        const q = p.items[i];
+        const chosenOrigIdx = s.order[i][j];
+        const isCorrect = chosenOrigIdx === q.correctIndex;
+        s.locked[i] = true;
+        if (isCorrect) { s.solved[i] = true; s.score++; playCorrectSound(); showToast('🌟 ممتاز! أحسنت', 'success'); }
+        else { s.wrong[i] = j; playWrongSound(); showToast('💪 حاول مرة أخرى', 'error'); }
+        render();
+      };
+
+      window.revSelectQ = function(i) {
+        const rv = state.review; if (!rv) return;
+        const s = rv.states[rv.page];
+        if (s.locked[i] || s.paused) return;
+        s.cur = i;
+        render();
+      };
+
+      window.revPickWord = function(j) {
+        const rv = state.review; if (!rv) return;
+        const p = rv.pages[rv.page], s = rv.states[rv.page];
+        if (s.paused) return;
+        let i = s.cur;
+        if (i == null || s.locked[i]) {
+          i = p.items.findIndex((_, idx) => !s.locked[idx]);
+          if (i < 0) return;
+        }
+        s.locked[i] = true;
+        if (j === i) { s.solved[i] = true; s.score++; playCorrectSound(); showToast('🌟 ممتاز! أحسنت', 'success'); }
+        else { s.wrong[i] = j; playWrongSound(); showToast('💪 حاول مرة أخرى', 'error'); }
+        s.cur = p.items.findIndex((_, idx) => !s.locked[idx]);
+        if (s.cur < 0) s.cur = null;
+        render();
+      };
+
+      function renderReview() {
+        const rv = state.review;
+        if (!rv) { state.view = 'home'; return renderHome(); }
+        const p = rv.pages[rv.page];
+        const s = rv.states[rv.page];
+        if (p.type === 'fill' && (s.cur == null || s.locked[s.cur])) {
+          const nextIdx = p.items.findIndex((_, idx) => !s.locked[idx]);
+          s.cur = nextIdx >= 0 ? nextIdx : null;
+        }
+        const totalScore = rv.states.reduce((a, b) => a + b.score, 0);
+        const clockStr = String(Math.floor(s.left / 60)).padStart(2, '0') + ':' + String(s.left % 60).padStart(2, '0');
+        const mins = Math.round(s.duration / 60);
+
+        const bankHtml = p.type === 'fill' ? `
+          <div class="rev-bank">
+            ${p.bank.map((w, j) => `
+              <button type="button" class="rev-chip ${s.locked[j] ? 'used' : ''}" ${s.locked[j] ? 'disabled' : ''} onclick="revPickWord(${j})">
+                ${s.locked[j] ? '✓ ' : ''}${escapeHtml(w)}
+              </button>
+            `).join('')}
+          </div>
+        ` : '';
+
+        let boardHtml = '';
+        if (p.type === 'mcq') {
+          boardHtml = p.items.map((q, i) => {
+            const correctDisplayIdx = s.order[i].indexOf(q.correctIndex);
+            const optsHtml = s.order[i].map((origIdx, j) => {
+              const cls = ['rev-opt', s.locked[i] && j === correctDisplayIdx ? 'correct' : '', s.wrong[i] === j ? 'wrong' : ''].filter(Boolean).join(' ');
+              return `<button type="button" class="${cls}" ${s.locked[i] ? 'disabled' : ''} onclick="revChooseMcq(${i},${j})">${REV_LETTERS[j] || (j + 1)}- ${escapeHtml(q.choices[origIdx])}</button>`;
+            }).join('');
+            const cardCls = ['rev-card', s.solved[i] ? 'solved' : '', s.locked[i] && !s.solved[i] ? 'missed' : ''].filter(Boolean).join(' ');
+            return `
+              <article class="${cardCls}">
+                <div class="rev-q"><span class="rev-num">${(p.start + i + 1).toLocaleString('ar-EG')}</span>${escapeHtml(q.question)}</div>
+                <div class="rev-opts">${optsHtml}</div>
+              </article>
+            `;
+          }).join('');
+        } else {
+          boardHtml = p.items.map((qText, i) => {
+            const blank = !s.locked[i]
+              ? '<span class="rev-blank"></span>'
+              : s.solved[i]
+                ? `<span class="rev-fw ok">✓ ${escapeHtml(p.bank[i])}</span>`
+                : `<span class="rev-fw bad">✗ ${escapeHtml(p.bank[s.wrong[i]] || '')}</span><span class="rev-fw ok">✓ ${escapeHtml(p.bank[i])}</span>`;
+            const cardCls = ['rev-card', s.cur === i && !s.locked[i] ? 'active' : '', s.solved[i] ? 'solved' : '', s.locked[i] && !s.solved[i] ? 'missed' : ''].filter(Boolean).join(' ');
+            return `
+              <article class="${cardCls}" style="cursor:pointer;" onclick="revSelectQ(${i})">
+                <div class="rev-q"><span class="rev-num">${(p.start + i + 1).toLocaleString('ar-EG')}</span>${escapeHtml(qText).replace(/\.{3,}/, () => blank)}</div>
+              </article>
+            `;
+          }).join('');
+        }
+
+        return `
+          <div class="rev-app">
+            <header class="rev-header">
+              <div class="rev-head-right">
+                <div class="rev-title">
+                  <h1>📚 ${escapeHtml(rv.examName)}</h1>
+                </div>
+                <div class="rev-timer-circle ${s.done || s.left <= 60 ? 'warn' : ''} ${s.paused && !s.done ? 'paused' : ''}" id="rev-timer" title="الوقت المتبقي">
+                  <b id="rev-clock">${clockStr}</b>
+                </div>
+              </div>
+              <div class="rev-head-left">
+                <span class="rev-type-tag">${p.type === 'mcq' ? 'اختر' : 'أكمل'}</span>
+                <span class="rev-tag">الصفحة ${(rv.page + 1).toLocaleString('ar-EG')} / ${rv.pages.length.toLocaleString('ar-EG')}</span>
+                <div class="rev-score">⭐ ${totalScore.toLocaleString('ar-EG')} نجمة</div>
+              </div>
+            </header>
+
+            ${bankHtml}
+            <div class="rev-board">${boardHtml}</div>
+
+            <footer class="rev-footer">
+              <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+                <button type="button" class="btn btn-outline btn-sm" onclick="revGo(-1)" ${rv.page === 0 ? 'disabled' : ''}>→ السابقة</button>
+                ${!s.started && !s.done ? `
+                  <div class="rev-time-ctrl" title="تعديل وقت هذه الصفحة قبل البدء">
+                    <button type="button" class="btn btn-outline btn-sm" onclick="revAdjTime(-1)" style="padding:2px 10px;">−</button>
+                    <span>⏱️ ${mins.toLocaleString('ar-EG')} د</span>
+                    <button type="button" class="btn btn-outline btn-sm" onclick="revAdjTime(1)" style="padding:2px 10px;">+</button>
+                  </div>
+                ` : ''}
+                <button type="button" class="btn btn-primary btn-sm" onclick="revStart()" ${s.started || s.done ? 'disabled' : ''}>
+                  ${s.done ? (s.manual ? 'تم الإنهاء' : 'انتهى الوقت') : s.started ? '⏳ تعمل الآن' : '▶ ابدأ ' + mins.toLocaleString('ar-EG') + ' دقائق'}
+                </button>
+                <button type="button" class="btn btn-amber btn-sm" onclick="revTogglePause()" ${!s.started || s.done ? 'disabled' : ''}>
+                  ${s.paused ? '▶ استئناف' : '⏸ إيقاف مؤقت'}
+                </button>
+                <button type="button" class="btn btn-danger-soft btn-sm" onclick="revStopSheet()" ${!s.started || s.done ? 'disabled' : ''}>⏹ إنهاء</button>
+                <button type="button" class="btn btn-outline btn-sm" onclick="revGo(1)" ${rv.page === rv.pages.length - 1 ? 'disabled' : ''}>التالية ←</button>
+              </div>
+              <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+                <a href="./نقاط.html" class="btn btn-emerald btn-sm" style="text-decoration:none;">🏎️ النقاط</a>
+                <a href="./عجلة الاختيار.html" class="btn btn-amber btn-sm" style="text-decoration:none;">🎡 العجلة</a>
+                <button type="button" class="btn btn-outline btn-sm" onclick="revResetPage()">↻ إعادة الصفحة</button>
+                <button type="button" class="btn btn-indigo btn-sm" onclick="revExit()">🏠 العودة للمسابقات</button>
+              </div>
+            </footer>
+          </div>
+        `;
+      }
+
       function render() {
         const app = document.getElementById('app');
         if (!app) return;
         document.body.classList.toggle('quiz-mode', state.view === 'quiz' || state.view === 'result');
         if (state.view === 'quiz') {
           app.innerHTML = renderQuiz();
+        } else if (state.view === 'review') {
+          app.innerHTML = renderReview();
         } else if (state.view === 'result') {
           app.innerHTML = renderResult();
         } else {
@@ -2972,6 +3896,100 @@
         if (!root) return;
         if (!state.modal) {
           root.innerHTML = '';
+          return;
+        }
+
+        if (state.modal.type === 'manualExam') {
+          const m = state.modal;
+          const questionsHtml = m.questions.map((q, idx) => `
+            <div class="manual-q-card" data-mq-id="${q.id}">
+              <div class="manual-q-head">
+                <span class="manual-q-num">سؤال ${idx + 1}</span>
+                                ${m.questions.length > 1 ? `<button type="button" class="btn btn-danger-soft btn-sm" data-action="manual-remove-q" data-qid="${q.id}">حذف السؤال</button>` : ''}
+                              </div>
+                              <div>
+                                <label class="field-label">نص السؤال</label>
+                                <textarea class="text-input" rows="3" data-action="manual-q-text" data-qid="${q.id}" placeholder="اكتب نص السؤال هنا...">${escapeHtml(q.text || '')}</textarea>
+              </div>
+              <div class="manual-options-grid">
+                ${[0,1,2,3].map(oi => `
+                  <div class="manual-option-row">
+                    <input type="radio" name="manual-correct-${q.id}" data-action="manual-correct" data-qid="${q.id}" data-oi="${oi}" ${Number(q.correctIndex) === oi ? 'checked' : ''} title="الإجابة الصحيحة" />
+                                        <input type="text" class="text-input" data-action="manual-opt" data-qid="${q.id}" data-oi="${oi}" value="${escapeHtml((q.options && q.options[oi]) || '')}" placeholder="اختيار ${oi + 1}" />
+                  </div>
+                `).join('')}
+              </div>
+              <div class="manual-q-image-actions">
+                              <label class="btn btn-outline btn-sm" style="cursor:pointer;">
+                                <span>رفع صورة للسؤال</span>
+                                <input type="file" accept="image/*" class="hidden-input" data-action="manual-q-image" data-qid="${q.id}" />
+                              </label>
+                              ${q.imageData ? `<button type="button" class="btn btn-danger-soft btn-sm" data-action="manual-remove-image" data-qid="${q.id}">حذف الصورة</button>` : ''}
+                              <span class="file-picked">${q.imageName ? escapeHtml(q.imageName) : (q.imageData ? 'تم اختيار صورة' : 'لا توجد صورة (اختياري)')}</span>
+                            </div>
+                            ${q.imageData ? `<img class="manual-image-preview" src="${q.imageData}" alt="معاينة صورة السؤال" />` : ''}
+                            <div style="margin-top:8px;color:var(--text-muted);font-size:0.84rem;font-weight:700;">الحد الأقصى 2MB، تنسيقات: JPG/PNG/WebP.</div>
+            </div>
+          `).join('');
+
+          root.innerHTML = `
+            <div class="modal-backdrop" data-action="backdrop-close">
+              <div class="modal" role="dialog" aria-modal="true">
+                <div class="modal-header">
+                  <h3>إضافة اختبار يدوي</h3>
+                                    <button type="button" class="modal-close" data-action="close-modal">×</button>
+                                  </div>
+                                  <div class="modal-body">
+                                    <p style="color:var(--text-secondary);font-weight:700;">يمكنك كتابة الأسئلة والخيارات وتحديد الإجابة الصحيحة وإضافة صورة لكل سؤال. يتم الحفظ مباشرة في التطبيق.</p>
+                                    <div>
+                                      <label class="field-label">اسم الاختبار</label>
+                                      <input type="text" class="text-input" id="manual-exam-name" value="${escapeHtml(m.name || '')}" placeholder="مثال: اختبار العلوم - الوحدة 3" />
+                  </div>
+                  ${state.folders.length > 0 ? `
+                    <div>
+                                          <label class="field-label">مجلد الاختبار</label>
+                                          <select class="text-input" id="manual-exam-folder">
+                        <option value="root" ${m.targetFolderId === 'root' ? 'selected' : ''}>الرئيسية</option>
+                        ${state.folders.map(f => `
+                          <option value="${f.id}" ${m.targetFolderId === f.id ? 'selected' : ''}>${escapeHtml(f.icon || '??')} ${escapeHtml(f.name)}</option>
+                        `).join('')}
+                      </select>
+                    </div>
+                  ` : ''}
+                  <div class="picker-row">
+                    <div>
+                      <span class="field-label">الأيقونة:</span>
+                      <div class="emoji-palette">
+                        ${ICON_OPTIONS.map(ic => `
+                          <button type="button" class="emoji-choice ${m.icon === ic ? 'selected' : ''}" data-action="manual-icon" data-icon="${ic}">${ic}</button>
+                        `).join('')}
+                      </div>
+                    </div>
+                    <div>
+                      <span class="field-label">اللون:</span>
+                      <div class="color-palette">
+                        ${COLOR_OPTIONS.map(c => `
+                          <button type="button" class="color-choice ${m.color === c.id ? 'selected' : ''}" style="background:${c.main};" title="${c.name}" data-action="manual-color" data-color="${c.id}"></button>
+                        `).join('')}
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="manual-questions-list">
+                    ${questionsHtml}
+                  </div>
+
+                  <div>
+                                      <button type="button" class="btn btn-outline" data-action="manual-add-q">+ إضافة سؤال</button>
+                                    </div>
+                </div>
+                <div class="modal-footer">
+                                  <button type="button" class="btn btn-outline" data-action="close-modal">إلغاء</button>
+                                  <button type="button" class="btn btn-primary" data-action="manual-save-exam">حفظ الاختبار</button>
+                </div>
+              </div>
+            </div>
+          `;
           return;
         }
 
@@ -3276,6 +4294,9 @@
           case 'download-template':
             downloadCsvTemplate();
             break;
+          case 'download-review-template':
+            downloadReviewCsvTemplate();
+            break;
           case 'export-portable':
             exportPortableHtml();
             break;
@@ -3289,6 +4310,93 @@
           }
           case 'open-multi':
             openMultiModal();
+            break;
+          case 'open-manual-exam':
+            openManualExamModal();
+            break;
+          case 'refresh-exams-folder':
+            refreshExamsFromFolder();
+            break;
+          case 'manual-icon':
+            if (state.modal && state.modal.type === 'manualExam') {
+              const nameEl = document.getElementById('manual-exam-name');
+              if (nameEl) state.modal.name = nameEl.value;
+              state.modal.icon = target.getAttribute('data-icon');
+              renderModal();
+            }
+            break;
+          case 'manual-color':
+            if (state.modal && state.modal.type === 'manualExam') {
+              const nameEl = document.getElementById('manual-exam-name');
+              if (nameEl) state.modal.name = nameEl.value;
+              state.modal.color = target.getAttribute('data-color');
+              renderModal();
+            }
+            break;
+          case 'manual-add-q':
+            if (state.modal && state.modal.type === 'manualExam') {
+              syncManualModalFromDom();
+              state.modal.questions.push(createManualQuestion());
+              renderModal();
+            }
+            break;
+          case 'manual-remove-q':
+            if (state.modal && state.modal.type === 'manualExam') {
+              syncManualModalFromDom();
+              const qid = target.getAttribute('data-qid');
+              state.modal.questions = state.modal.questions.filter(q => q.id !== qid);
+              if (state.modal.questions.length === 0) state.modal.questions.push(createManualQuestion());
+              renderModal();
+            }
+            break;
+          case 'manual-remove-image':
+            if (state.modal && state.modal.type === 'manualExam') {
+              syncManualModalFromDom();
+              const qid = target.getAttribute('data-qid');
+              const q = state.modal.questions.find(x => x.id === qid);
+              if (q) { q.imageData = ''; q.imageName = ''; }
+              renderModal();
+            }
+            break;
+          case 'manual-save':
+            if (state.modal && state.modal.type === 'manualExam') {
+              syncManualModalFromDom();
+              const name = (state.modal.name || '').trim();
+              if (!name) { showToast('يرجى إدخال اسم الاختبار.', 'error'); return; }
+              const validQuestions = [];
+              for (let i = 0; i < state.modal.questions.length; i++) {
+                const q = state.modal.questions[i];
+                const text = (q.text || '').trim();
+                const opts = (q.options || []).map(o => (o || '').trim());
+                const filledOpts = opts.filter(Boolean).length;
+                const anyFilled = text || filledOpts > 0 || q.imageData;
+                if (!anyFilled) continue;
+                if (!text) { showToast('يرجى إدخال نص السؤال ' + (i + 1) + '.', 'error'); return; }
+                if (opts.some(o => !o)) { showToast('يرجى إكمال جميع الخيارات الأربعة للسؤال ' + (i + 1) + '.', 'error'); return; }
+                const correctIndex = Number(q.correctIndex);
+                if (!(correctIndex >= 0 && correctIndex <= 3)) { showToast('يرجى تحديد الإجابة الصحيحة للسؤال ' + (i + 1) + '.', 'error'); return; }
+                const qObj = { question: text, choices: opts, correctIndex };
+                if (q.imageData) qObj.imageData = q.imageData;
+                validQuestions.push(qObj);
+              }
+              if (validQuestions.length === 0) { showToast('لم يتم إضافة أي سؤال صالح.', 'error'); return; }
+              const targetFolderId = state.modal.targetFolderId && state.modal.targetFolderId !== 'root' ? state.modal.targetFolderId : null;
+              const newExam = {
+                id: uid(),
+                name,
+                icon: state.modal.icon,
+                color: state.modal.color,
+                folderId: targetFolderId,
+                sourceFile: 'manual',
+                questions: validQuestions,
+                lastResult: null
+              };
+              state.exams.push(newExam);
+              saveToStorage();
+              closeModal();
+              render();
+              showToast('تم إنشاء الاختبار "' + name + '" بنجاح (' + validQuestions.length + ' أسئلة).', 'success');
+            }
             break;
           case 'new-folder':
             openFolderFormModal(null);
@@ -3423,6 +4531,8 @@
             if (state.activeExamId) startExam(state.activeExamId);
             break;
           case 'go-home':
+            clearQuestionTimer();
+            document.body.classList.remove('timeup-flash');
             state.view = 'home';
             state.activeExamId = null;
             saveQuizSession();
@@ -3589,17 +4699,65 @@
           const row = state.modal.rows.find(r => r.rowId === rowId);
           if (row) row.name = target.value;
         }
+        if (state.modal && state.modal.type === 'manualExam') {
+          if (target.id === 'manual-exam-name') state.modal.name = target.value;
+          if (target.id === 'manual-exam-folder') state.modal.targetFolderId = target.value;
+          if (action === 'manual-q-text') {
+            const q = state.modal.questions.find(x => x.id === target.getAttribute('data-qid'));
+            if (q) q.text = target.value;
+          }
+          if (action === 'manual-opt') {
+            const q = state.modal.questions.find(x => x.id === target.getAttribute('data-qid'));
+            if (q) { q.options = q.options || ['', '', '', '']; q.options[Number(target.getAttribute('data-oi'))] = target.value; }
+          }
+        }
       });
 
       document.addEventListener('change', async function (e) {
         const target = e.target;
         if (target.id === 'folder-input') {
-          await handleFolderFiles(target.files);
+          const refreshMode = target.dataset.refreshMode === '1';
+          target.dataset.refreshMode = '';
+          const files = Array.from(target.files || []);
+          // remember file names for the panel
+          if (files.length > 0) {
+            state.examsDirFiles = files.filter(f => /\.(csv|xlsx|xls)$/i.test(f.name)).map(f => ({ name: f.name, relPath: f.webkitRelativePath || f.name, file: f }));
+          }
+          await handleFolderFiles(files, { silent: false });
+          if (refreshMode) render();
           target.value = '';
           return;
         }
 
         const action = target.getAttribute('data-action');
+        if (action === 'manual-correct' && state.modal && state.modal.type === 'manualExam') {
+          const qid = target.getAttribute('data-qid');
+          const q = state.modal.questions.find(x => x.id === qid);
+          if (q) q.correctIndex = Number(target.getAttribute('data-oi'));
+          return;
+        }
+        if (action === 'manual-q-image' && state.modal && state.modal.type === 'manualExam') {
+          const file = target.files && target.files[0];
+          if (!file) return;
+          syncManualModalFromDom();
+          const qid = target.getAttribute('data-qid');
+          const q = state.modal.questions.find(x => x.id === qid);
+          if (!q) return;
+          try {
+            const dataUrl = await new Promise((resolve, reject) => {
+              const reader = new FileReader();
+              reader.onload = () => resolve(reader.result);
+              reader.onerror = () => reject(reader.error || new Error('read error'));
+              reader.readAsDataURL(file);
+            });
+            q.imageData = String(dataUrl || '');
+            q.imageName = file.name || 'image';
+            renderModal();
+          } catch (err) {
+            showToast('فشل في قراءة الصورة.', 'error');
+          }
+          return;
+        }
         if (action === 'multi-target-folder' && state.modal && state.modal.type === 'multi') {
           state.modal.targetFolderId = target.value;
           return;
@@ -3723,6 +4881,9 @@
       /* ---------------- Boot ---------------- */
       loadInitialData();
       render();
+      if (state.view === 'quiz') {
+        startQuestionTimer();
+      }
     })();
   </script>
 </body>
