@@ -141,8 +141,6 @@ Interactive_Exams/
 | ![سباق النقاط](screenshots/points.png) | **النقاط** — سيارات متحركة، مضمار، إدارة فصول/مجلدات |
 | ![عجلة الاختيار](screenshots/wheel.png) | **العجلة** — دوارة ملونة، استبعاد/إعادة، فوز احتفالي |
 
-> **ملاحظة:** ضع صور الشاشات في مجلد `screenshots/` بجانب `README.md` لتظهر أعلاه.  
-> الأسماء المقترحة: `home.png`, `quiz.png`, `points.png`, `wheel.png`
 
 ---
 
