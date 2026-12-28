@@ -2,6 +2,13 @@
 
 منصة تعليمية تفاعلية شاملة لطلاب المرحلة الابتدائية (السعودية) — مصممة للعمل **100% بدون إنترنت** في متصفح الويب، تدعم الصفوف من الثاني إلى الثالث الابتدائي، وتغطي مادة العلوم والتربية الإسلامية والمناهج الأخرى.
 
+## 🚀 Live Demo — جرّب المنصة الآن
+
+[![Live Demo](https://img.shields.io/badge/Live_Demo-Try_it_now-2ea44f?style=for-the-badge)](https://profabdalla.github.io/Interactive_Exams/)
+
+
+
+
 ---
 
 ## 🌟 نظرة عامة
@@ -143,7 +150,7 @@ Interactive_Exams/
 
 ```bash
 # 1. استنسخ المستودع
-git clone https://github.com/<USERNAME>/Interactive_Exams.git
+git clone https://github.com/PROFabdalla/Interactive_Exams.git
 cd Interactive_Exams
 
 # 2. افتح الصفحة الرئيسية في المتصفح
